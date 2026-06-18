@@ -6,14 +6,22 @@ const path = require('path');
 
 dotenv.config();
 
+// Initialize Gemini service (logs key/model status on startup)
+const gemini = require('./services/geminiService');
+gemini.init();
+
 const app = express();
 
 // Trust proxy (required for Render/Heroku)
 app.set('trust proxy', 1);
 
-// CORS — uses CLIENT_URL env var (set to Vercel URL in production)
+// CORS — allow both localhost:3000 and localhost:3001 for local development
+const allowedOrigins = ['http://localhost:3000', 'http://localhost:3001'];
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:3000',
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+    callback(new Error(`CORS blocked: ${origin}`));
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'x-auth-token'],
@@ -52,6 +60,8 @@ app.use('/api/analytics', require('./routes/analytics'));
 app.use('/api/lms-notifications', require('./routes/notifications'));
 app.use('/api/student-profile', require('./routes/studentProfile'));
 app.use('/api/live-classes', require('./routes/liveClasses'));
+app.use('/api/ai', require('./routes/ai'));
+app.use('/api/edbot', require('./routes/edBotRoutes'));
 
 // Health check + route list
 app.get('/', (req, res) => res.json({

@@ -1,8 +1,18 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+﻿import React, { useState, useEffect, useRef, useCallback } from 'react';
 import ReactDOM from 'react-dom';
+import { BookOpen, ClipboardCheck, Code2, FlaskConical, Clock, Megaphone, Trophy, CheckCircle2, Bell } from 'lucide-react';
 import { getLMSNotifications, markNotificationRead, markAllNotificationsRead, deleteNotification, clearAllNotifications } from '../api';
 
-const TYPE_ICONS = { course: '📚', quiz: '📝', coding: '💻', test: '🧪', reminder: '⏰', announcement: '📢', result: '🏆', enrollment: '✅' };
+const TYPE_ICONS = {
+    course: <BookOpen size={18} />,
+    quiz: <ClipboardCheck size={18} />,
+    coding: <Code2 size={18} />,
+    test: <FlaskConical size={18} />,
+    reminder: <Clock size={18} />,
+    announcement: <Megaphone size={18} />,
+    result: <Trophy size={18} />,
+    enrollment: <CheckCircle2 size={18} />,
+};
 const TYPE_COLORS = { course: '#4F46E5', quiz: '#8B5CF6', coding: '#22C55E', test: '#EF4444', reminder: '#F59E0B', announcement: '#3B82F6', result: '#22C55E', enrollment: '#06B6D4' };
 
 function timeAgo(date) {
@@ -168,7 +178,7 @@ export default function NotificationBell({ onNavigate }) {
                     </div>
                 ) : notifications.length === 0 ? (
                     <div style={{ padding: '44px 20px', textAlign: 'center' }}>
-                        <div style={{ fontSize: 44, marginBottom: 12 }}>🔔</div>
+                        <div style={{ fontSize: 44, marginBottom: 12 }}><Bell size={44} color="#CBD5E1" /></div>
                         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--lms-text, #0F172A)', marginBottom: 4 }}>All caught up!</div>
                         <div style={{ fontSize: 12, color: 'var(--lms-text-muted, #64748B)' }}>No notifications yet. We'll notify you when something new happens.</div>
                     </div>
@@ -187,8 +197,8 @@ export default function NotificationBell({ onNavigate }) {
                             onMouseEnter={e => e.currentTarget.style.background = 'var(--lms-hover, #EEF2FF)'}
                             onMouseLeave={e => e.currentTarget.style.background = n.isRead ? 'transparent' : 'rgba(79,70,229,0.04)'}>
                             {/* Icon */}
-                            <div style={{ width: 42, height: 42, borderRadius: 12, background: (TYPE_COLORS[n.type] || '#4F46E5') + '18', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, flexShrink: 0 }}>
-                                {TYPE_ICONS[n.type] || '🔔'}
+                            <div style={{ width: 42, height: 42, borderRadius: 12, background: (TYPE_COLORS[n.type] || '#4F46E5') + '18', display: 'flex', alignItems: 'center', justifyContent: 'center', color: TYPE_COLORS[n.type] || '#4F46E5', flexShrink: 0 }}>
+                                {TYPE_ICONS[n.type] || <Bell size={18} />}
                             </div>
                             {/* Content */}
                             <div style={{ flex: 1, minWidth: 0 }}>

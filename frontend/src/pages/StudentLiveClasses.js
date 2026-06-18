@@ -43,9 +43,9 @@ function ClassCard({ cls, onJoin }) {
         ) : (
           <div style={{ textAlign: "center", padding: "10px 0" }}>
             {cls.status === "completed"
-              ? <span style={{ fontSize: 12, color: "#16A34A", fontWeight: 600 }}>✅ Class Ended</span>
+              ? <span style={{ fontSize: 12, color: "#16A34A", fontWeight: 600 }}> Class Ended</span>
               : <div>
-                <div style={{ fontSize: 12, color: "#F59E0B", fontWeight: 600, marginBottom: 3 }}>⏳ Waiting for faculty to start...</div>
+                <div style={{ fontSize: 12, color: "#F59E0B", fontWeight: 600, marginBottom: 3 }}> Waiting for faculty to start...</div>
                 <div style={{ fontSize: 11, color: "var(--lms-text-muted)" }}>Scheduled: {start.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</div>
               </div>
             }

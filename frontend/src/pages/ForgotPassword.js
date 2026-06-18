@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import AuthCard from '../components/AuthCard';
 import InputField from '../components/InputField';
@@ -14,7 +14,7 @@ export default function ForgotPassword() {
 
     const API_BASE = process.env.REACT_APP_API_URL
         ? process.env.REACT_APP_API_URL.replace(/\/api\/?$/, '') + '/api'
-        : (process.env.REACT_APP_API_BASE || 'http://localhost:5001/api');
+        : 'http://localhost:5001/api';
 
     const validateEmail = () => {
         if (!email.trim()) {
@@ -73,14 +73,14 @@ export default function ForgotPassword() {
             <form onSubmit={handleSubmit} className="auth-form">
                 {error && (
                     <div className="alert alert-error">
-                        <span className="alert-icon">⚠️</span>
+                        <span className="alert-icon">️</span>
                         {error}
                     </div>
                 )}
 
                 {success && (
                     <div className="alert alert-success">
-                        <span className="alert-icon">✅</span>
+                        <span className="alert-icon"></span>
                         Password reset link has been sent to your email. Please check your inbox.
                     </div>
                 )}
@@ -99,7 +99,7 @@ export default function ForgotPassword() {
                             value={email}
                             onChange={handleChange}
                             error={error}
-                            icon="📧"
+                            icon=""
                             required
                         />
 

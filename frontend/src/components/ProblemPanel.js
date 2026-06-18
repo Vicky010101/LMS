@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 
 const DIFF_STYLE = {
     Easy: { background: '#DCFCE7', color: '#166534' },
@@ -22,7 +22,7 @@ export default function ProblemPanel({ problem, submission }) {
                 {['problem', 'submissions'].map(t => (
                     <button key={t} onClick={() => setActiveTab(t)}
                         style={{ padding: '10px 20px', border: 'none', background: 'none', cursor: 'pointer', fontSize: 13, fontWeight: 600, color: activeTab === t ? '#4F46E5' : '#64748B', borderBottom: activeTab === t ? '2px solid #4F46E5' : '2px solid transparent', marginBottom: -2, transition: 'all 0.2s', fontFamily: 'inherit' }}>
-                        {t === 'problem' ? '📄 Problem' : '📋 Submissions'}
+                        {t === 'problem' ? ' Problem' : ' Submissions'}
                     </button>
                 ))}
             </div>
@@ -36,7 +36,7 @@ export default function ProblemPanel({ problem, submission }) {
                             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
                                 <span style={{ ...DIFF_STYLE[problem.difficulty], padding: '3px 12px', borderRadius: 6, fontSize: 12, fontWeight: 700 }}>{problem.difficulty}</span>
                                 {problem.category && <span style={{ background: '#EEF2FF', color: '#4F46E5', padding: '3px 10px', borderRadius: 6, fontSize: 12, fontWeight: 600 }}>{problem.category}</span>}
-                                {problem.marks && <span style={{ background: '#F0FDF4', color: '#166534', padding: '3px 10px', borderRadius: 6, fontSize: 12, fontWeight: 600 }}>⭐ {problem.marks} pts</span>}
+                                {problem.marks && <span style={{ background: '#F0FDF4', color: '#166534', padding: '3px 10px', borderRadius: 6, fontSize: 12, fontWeight: 600 }}> {problem.marks} pts</span>}
                             </div>
                         </div>
 
@@ -60,7 +60,7 @@ export default function ProblemPanel({ problem, submission }) {
                                         </div>
                                         {ex.explanation && (
                                             <div style={{ fontSize: 13, color: '#64748B', marginTop: 6, fontStyle: 'italic' }}>
-                                                💡 {ex.explanation}
+                                                 {ex.explanation}
                                             </div>
                                         )}
                                     </div>
@@ -95,7 +95,7 @@ export default function ProblemPanel({ problem, submission }) {
                                     return (
                                         <div key={i} style={{ border: '1px solid #E2E8F0', borderRadius: 10, padding: '12px 16px', background: '#F8FAFC' }}>
                                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-                                                <span style={{ fontSize: 13, fontWeight: 700, color: statusColor }}>{s.status === 'Accepted' ? '✅' : '❌'} {s.status}</span>
+                                                <span style={{ fontSize: 13, fontWeight: 700, color: statusColor }}>{s.status === 'Accepted' ? '' : ''} {s.status}</span>
                                                 <span style={{ fontSize: 11, color: '#94A3B8' }}>{new Date(s.createdAt).toLocaleString()}</span>
                                             </div>
                                             <div style={{ fontSize: 12, color: '#64748B' }}>

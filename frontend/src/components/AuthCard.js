@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import '../styles/auth.css';
 
 export default function AuthCard({ children, title, subtitle }) {
@@ -7,7 +7,7 @@ export default function AuthCard({ children, title, subtitle }) {
             <div className="auth-card">
                 <div className="auth-header">
                     <div className="logo">
-                        <span className="logo-icon">🎓</span>
+                        <span className="logo-icon"></span>
                         <span className="logo-text">EduLearn</span>
                     </div>
                     <h2 className="auth-title">{title}</h2>

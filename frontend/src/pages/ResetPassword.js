@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import AuthCard from '../components/AuthCard';
 import PasswordInput from '../components/PasswordInput';
@@ -19,7 +19,7 @@ export default function ResetPassword() {
 
     const API_BASE = process.env.REACT_APP_API_URL
         ? process.env.REACT_APP_API_URL.replace(/\/api\/?$/, '') + '/api'
-        : (process.env.REACT_APP_API_BASE || 'http://localhost:5001/api');
+        : 'http://localhost:5001/api';
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -92,7 +92,7 @@ export default function ResetPassword() {
             >
                 <div className="auth-form">
                     <div className="alert alert-success">
-                        <span className="alert-icon">✅</span>
+                        <span className="alert-icon"></span>
                         Your password has been reset successfully. Redirecting to login page...
                     </div>
                     <div className="success-animation">
@@ -113,13 +113,13 @@ export default function ResetPassword() {
             <form onSubmit={handleSubmit} className="auth-form">
                 {generalError && (
                     <div className="alert alert-error">
-                        <span className="alert-icon">⚠️</span>
+                        <span className="alert-icon">️</span>
                         {generalError}
                     </div>
                 )}
 
                 <div className="info-box">
-                    <span className="info-icon">🔒</span>
+                    <span className="info-icon"></span>
                     <p>Choose a strong password with at least 8 characters.</p>
                 </div>
 

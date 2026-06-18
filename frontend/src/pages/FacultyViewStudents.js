@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { getStudentsAnalytics, getAnalyticsOverview, getStudentDetail } from '../api';
 
 export default function FacultyViewStudents() {
@@ -62,18 +62,18 @@ export default function FacultyViewStudents() {
         <div className="lms-page">
             {/* Overview Cards */}
             <div className="page-header">
-                <div className="page-title">👥 View Students</div>
+                <div className="page-title"> View Students</div>
                 <div className="page-sub">Monitor student performance and learning activity</div>
             </div>
 
             {overview && (
                 <div className="stats-grid" style={{ marginBottom: 24 }}>
                     {[
-                        { label: 'Total Students', value: overview.totalStudents, icon: '👥', color: 'blue' },
-                        { label: 'Quiz Attempts', value: overview.totalQuizAttempts, icon: '📝', color: 'purple' },
-                        { label: 'Tests Taken', value: overview.totalTestSubs, icon: '🧪', color: 'orange' },
-                        { label: 'Avg Quiz Score', value: `${overview.avgQuizScore}%`, icon: '📊', color: 'green' },
-                        { label: 'Problems Solved', value: overview.codingSolved, icon: '💻', color: 'blue' },
+                        { label: 'Total Students', value: overview.totalStudents, icon: '', color: 'blue' },
+                        { label: 'Quiz Attempts', value: overview.totalQuizAttempts, icon: '', color: 'purple' },
+                        { label: 'Tests Taken', value: overview.totalTestSubs, icon: '', color: 'orange' },
+                        { label: 'Avg Quiz Score', value: `${overview.avgQuizScore}%`, icon: '', color: 'green' },
+                        { label: 'Problems Solved', value: overview.codingSolved, icon: '', color: 'blue' },
                     ].map(c => (
                         <div key={c.label} className={`stat-card ${c.color}`}>
                             <div className={`stat-icon-box ${c.color}`}>{c.icon}</div>
@@ -86,20 +86,20 @@ export default function FacultyViewStudents() {
             {/* Search + Filter + Export */}
             <div className="card">
                 <div style={{ display: 'flex', gap: 12, marginBottom: 16, flexWrap: 'wrap', alignItems: 'center' }}>
-                    <input className="form-input" style={{ flex: 1, minWidth: 200 }} placeholder="🔍 Search by name or email..." value={search} onChange={e => { setSearch(e.target.value); setPage(1); }} />
+                    <input className="form-input" style={{ flex: 1, minWidth: 200 }} placeholder=" Search by name or email..." value={search} onChange={e => { setSearch(e.target.value); setPage(1); }} />
                     <select className="form-select" value={sortBy} onChange={e => setSortBy(e.target.value)} style={{ width: 180 }}>
                         <option value="name">Sort: Name</option>
                         <option value="score">Sort: Avg Score</option>
                         <option value="courses">Sort: Courses</option>
                         <option value="coding">Sort: Coding</option>
                     </select>
-                    <button className="btn-outline" onClick={exportCSV} style={{ padding: '9px 16px', whiteSpace: 'nowrap' }}>📥 Export CSV</button>
+                    <button className="btn-outline" onClick={exportCSV} style={{ padding: '9px 16px', whiteSpace: 'nowrap' }}> Export CSV</button>
                 </div>
 
                 {loading ? (
                     <div className="empty-state"><div className="empty-icon" style={{ animation: 'spin 1s linear infinite' }}>⟳</div><p>Loading students...</p></div>
                 ) : filtered.length === 0 ? (
-                    <div className="empty-state"><div className="empty-icon">👥</div><p>No students found.</p></div>
+                    <div className="empty-state"><div className="empty-icon"></div><p>No students found.</p></div>
                 ) : (
                     <>
                         <div style={{ overflowX: 'auto' }}>
@@ -173,10 +173,10 @@ export default function FacultyViewStudents() {
             {students.length > 0 && (
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, marginTop: 20 }}>
                     <div className="card">
-                        <div className="card-title">🏆 Top Performers</div>
+                        <div className="card-title"> Top Performers</div>
                         {students.filter(s => s.avgScore >= 75 || s.codingSolved >= 3).slice(0, 5).map((s, i) => (
                             <div key={s._id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 0', borderBottom: '1px solid var(--border)', cursor: 'pointer' }} onClick={() => handleViewDetail(s)}>
-                                <span style={{ fontSize: 16, width: 24 }}>{['🥇', '🥈', '🥉', '4️⃣', '5️⃣'][i]}</span>
+                                <span style={{ fontSize: 16, width: 24 }}>{['', '', '', '4️⃣', '5️⃣'][i]}</span>
                                 <div style={{ flex: 1 }}>
                                     <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)' }}>{s.name}</div>
                                     <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>Quiz: {s.quizAvg}% • Coding: {s.codingSolved} solved</div>
@@ -188,7 +188,7 @@ export default function FacultyViewStudents() {
                     </div>
 
                     <div className="card">
-                        <div className="card-title">⚠️ Needs Attention</div>
+                        <div className="card-title">️ Needs Attention</div>
                         {students.filter(s => (s.quizzesAttempted > 0 && s.quizAvg < 40) || (s.testsAttempted > 0 && s.testAvg < 40)).slice(0, 5).map(s => (
                             <div key={s._id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 0', borderBottom: '1px solid var(--border)', cursor: 'pointer' }} onClick={() => handleViewDetail(s)}>
                                 <div style={{ width: 32, height: 32, borderRadius: '50%', background: '#FEE2E2', color: '#EF4444', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 700, flexShrink: 0 }}>
@@ -201,7 +201,7 @@ export default function FacultyViewStudents() {
                                 <span style={{ fontSize: 11, padding: '2px 8px', borderRadius: 5, background: '#FEE2E2', color: '#991B1B', fontWeight: 700 }}>Low Score</span>
                             </div>
                         ))}
-                        {students.filter(s => (s.quizzesAttempted > 0 && s.quizAvg < 40) || (s.testsAttempted > 0 && s.testAvg < 40)).length === 0 && <div style={{ fontSize: 13, color: 'var(--text-muted)', textAlign: 'center', padding: '20px 0' }}>All students performing well 🎉</div>}
+                        {students.filter(s => (s.quizzesAttempted > 0 && s.quizAvg < 40) || (s.testsAttempted > 0 && s.testAvg < 40)).length === 0 && <div style={{ fontSize: 13, color: 'var(--text-muted)', textAlign: 'center', padding: '20px 0' }}>All students performing well </div>}
                     </div>
                 </div>
             )}
@@ -223,19 +223,19 @@ function StudentDetail({ student, detail, loading, onBack }) {
     if (!detail) return (
         <div className="lms-page">
             <button className="btn-outline" onClick={onBack} style={{ marginBottom: 16, padding: '7px 14px' }}>← Back</button>
-            <div className="empty-state"><div className="empty-icon">❌</div><p>Failed to load student data.</p></div>
+            <div className="empty-state"><div className="empty-icon"></div><p>Failed to load student data.</p></div>
         </div>
     );
 
     const { facultyEnrollments, portalEnrollments, quizAttempts, testSubs, codingSubs, codingStats, attendance, summary } = detail;
 
     const tabs = [
-        { id: 'overview', label: '📊 Overview' },
-        { id: 'courses', label: `📚 Courses (${(facultyEnrollments?.length || 0) + (portalEnrollments?.length || 0)})` },
-        { id: 'quizzes', label: `📝 Quizzes (${quizAttempts?.length || 0})` },
-        { id: 'tests', label: `🧪 Tests (${testSubs?.length || 0})` },
-        { id: 'coding', label: `💻 Coding (${codingStats?.totalSolved || 0})` },
-        { id: 'attendance', label: '📋 Attendance' },
+        { id: 'overview', label: ' Overview' },
+        { id: 'courses', label: ` Courses (${(facultyEnrollments?.length || 0) + (portalEnrollments?.length || 0)})` },
+        { id: 'quizzes', label: ` Quizzes (${quizAttempts?.length || 0})` },
+        { id: 'tests', label: ` Tests (${testSubs?.length || 0})` },
+        { id: 'coding', label: ` Coding (${codingStats?.totalSolved || 0})` },
+        { id: 'attendance', label: ' Attendance' },
     ];
 
     return (
@@ -279,7 +279,7 @@ function StudentDetail({ student, detail, loading, onBack }) {
             {activeTab === 'overview' && (
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
                     <div className="card">
-                        <div className="card-title">📊 Performance Summary</div>
+                        <div className="card-title"> Performance Summary</div>
                         {[
                             ['Enrolled Courses', (facultyEnrollments?.length || 0) + (portalEnrollments?.length || 0)],
                             ['Quizzes Attempted', quizAttempts?.length || 0],
@@ -298,7 +298,7 @@ function StudentDetail({ student, detail, loading, onBack }) {
                     </div>
 
                     <div className="card">
-                        <div className="card-title">💻 Coding Breakdown</div>
+                        <div className="card-title"> Coding Breakdown</div>
                         {[['Easy', '#22C55E', codingStats?.byDiff?.Easy || 0], ['Medium', '#F59E0B', codingStats?.byDiff?.Medium || 0], ['Hard', '#EF4444', codingStats?.byDiff?.Hard || 0]].map(([label, color, val]) => (
                             <div key={label} style={{ marginBottom: 14 }}>
                                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, marginBottom: 4 }}>
@@ -327,7 +327,7 @@ function StudentDetail({ student, detail, loading, onBack }) {
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
                     {facultyEnrollments?.length > 0 && (
                         <div className="card">
-                            <div className="card-title">👨‍🏫 Faculty Courses</div>
+                            <div className="card-title">‍ Faculty Courses</div>
                             {facultyEnrollments.map(e => (
                                 <div key={e._id} style={{ padding: '10px 0', borderBottom: '1px solid var(--border)' }}>
                                     <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)', marginBottom: 4 }}>{e.courseId?.title || 'Unknown'}</div>
@@ -336,14 +336,14 @@ function StudentDetail({ student, detail, loading, onBack }) {
                                         <span style={{ color: '#4F46E5', fontWeight: 700 }}>{e.completionPercent || 0}%</span>
                                     </div>
                                     <div className="progress-bar-wrap"><div className="progress-bar-fill" style={{ width: `${e.completionPercent || 0}%` }} /></div>
-                                    <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 4 }}>{e.isCompleted ? '✅ Completed' : '📖 In Progress'}</div>
+                                    <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 4 }}>{e.isCompleted ? ' Completed' : ' In Progress'}</div>
                                 </div>
                             ))}
                         </div>
                     )}
                     {portalEnrollments?.length > 0 && (
                         <div className="card">
-                            <div className="card-title">🎓 Portal Courses</div>
+                            <div className="card-title"> Portal Courses</div>
                             {portalEnrollments.map(e => (
                                 <div key={e._id} style={{ padding: '10px 0', borderBottom: '1px solid var(--border)' }}>
                                     <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)', marginBottom: 4 }}>{e.courseId?.title || 'Unknown'}</div>
@@ -352,13 +352,13 @@ function StudentDetail({ student, detail, loading, onBack }) {
                                         <span style={{ color: '#22C55E', fontWeight: 700 }}>{e.progressPercent || 0}%</span>
                                     </div>
                                     <div className="progress-bar-wrap"><div className="progress-bar-fill" style={{ width: `${e.progressPercent || 0}%`, background: 'linear-gradient(90deg, #22C55E, #16A34A)' }} /></div>
-                                    <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 4 }}>{e.isCompleted ? '✅ Completed' : `📖 ${e.completedModules?.length || 0} modules done`}</div>
+                                    <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 4 }}>{e.isCompleted ? ' Completed' : ` ${e.completedModules?.length || 0} modules done`}</div>
                                 </div>
                             ))}
                         </div>
                     )}
                     {facultyEnrollments?.length === 0 && portalEnrollments?.length === 0 && (
-                        <div className="empty-state" style={{ gridColumn: '1/-1' }}><div className="empty-icon">📚</div><p>Not enrolled in any courses yet.</p></div>
+                        <div className="empty-state" style={{ gridColumn: '1/-1' }}><div className="empty-icon"></div><p>Not enrolled in any courses yet.</p></div>
                     )}
                 </div>
             )}
@@ -366,8 +366,8 @@ function StudentDetail({ student, detail, loading, onBack }) {
             {/* Quizzes Tab */}
             {activeTab === 'quizzes' && (
                 <div className="card">
-                    <div className="card-title">📝 Quiz History</div>
-                    {quizAttempts?.length === 0 ? <div className="empty-state"><div className="empty-icon">📝</div><p>No quiz attempts yet.</p></div> : (
+                    <div className="card-title"> Quiz History</div>
+                    {quizAttempts?.length === 0 ? <div className="empty-state"><div className="empty-icon"></div><p>No quiz attempts yet.</p></div> : (
                         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                             <thead><tr style={{ borderBottom: '2px solid var(--border)' }}>
                                 {['Quiz', 'Score', 'Total', 'Percentage', 'Date'].map(h => <th key={h} style={{ padding: '10px 14px', textAlign: 'left', fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>{h}</th>)}
@@ -394,8 +394,8 @@ function StudentDetail({ student, detail, loading, onBack }) {
             {/* Tests Tab */}
             {activeTab === 'tests' && (
                 <div className="card">
-                    <div className="card-title">🧪 Test History</div>
-                    {testSubs?.length === 0 ? <div className="empty-state"><div className="empty-icon">🧪</div><p>No test submissions yet.</p></div> : (
+                    <div className="card-title"> Test History</div>
+                    {testSubs?.length === 0 ? <div className="empty-state"><div className="empty-icon"></div><p>No test submissions yet.</p></div> : (
                         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                             <thead><tr style={{ borderBottom: '2px solid var(--border)' }}>
                                 {['Test', 'Type', 'Score', 'Percentage', 'Status', 'Date'].map(h => <th key={h} style={{ padding: '10px 14px', textAlign: 'left', fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>{h}</th>)}
@@ -420,8 +420,8 @@ function StudentDetail({ student, detail, loading, onBack }) {
             {/* Coding Tab */}
             {activeTab === 'coding' && (
                 <div className="card">
-                    <div className="card-title">💻 Coding Submissions</div>
-                    {codingSubs?.length === 0 ? <div className="empty-state"><div className="empty-icon">💻</div><p>No coding submissions yet.</p></div> : (
+                    <div className="card-title"> Coding Submissions</div>
+                    {codingSubs?.length === 0 ? <div className="empty-state"><div className="empty-icon"></div><p>No coding submissions yet.</p></div> : (
                         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                             <thead><tr style={{ borderBottom: '2px solid var(--border)' }}>
                                 {['Problem', 'Difficulty', 'Language', 'Status', 'Marks', 'Date'].map(h => <th key={h} style={{ padding: '10px 14px', textAlign: 'left', fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>{h}</th>)}
@@ -434,7 +434,7 @@ function StudentDetail({ student, detail, loading, onBack }) {
                                             {s.problemId?.difficulty && <span style={{ padding: '2px 8px', borderRadius: 5, fontSize: 11, fontWeight: 700, background: s.problemId.difficulty === 'Easy' ? '#DCFCE7' : s.problemId.difficulty === 'Medium' ? '#FEF3C7' : '#FEE2E2', color: s.problemId.difficulty === 'Easy' ? '#166534' : s.problemId.difficulty === 'Medium' ? '#92400E' : '#991B1B' }}>{s.problemId.difficulty}</span>}
                                         </td>
                                         <td style={{ padding: '10px 14px', fontSize: 12, color: 'var(--text-muted)' }}>{s.language}</td>
-                                        <td style={{ padding: '10px 14px' }}><span style={{ fontWeight: 700, color: s.status === 'Accepted' ? '#22C55E' : '#EF4444', fontSize: 13 }}>{s.status === 'Accepted' ? '✅' : '❌'} {s.status}</span></td>
+                                        <td style={{ padding: '10px 14px' }}><span style={{ fontWeight: 700, color: s.status === 'Accepted' ? '#22C55E' : '#EF4444', fontSize: 13 }}>{s.status === 'Accepted' ? '' : ''} {s.status}</span></td>
                                         <td style={{ padding: '10px 14px', fontWeight: 700, color: s.marks > 0 ? '#22C55E' : 'var(--text-muted)' }}>{s.marks > 0 ? `+${s.marks}` : '0'}</td>
                                         <td style={{ padding: '10px 14px', fontSize: 12, color: 'var(--text-muted)' }}>{new Date(s.createdAt).toLocaleDateString()}</td>
                                     </tr>
@@ -448,7 +448,7 @@ function StudentDetail({ student, detail, loading, onBack }) {
             {/* Attendance Tab */}
             {activeTab === 'attendance' && (
                 <div className="card">
-                    <div className="card-title">📋 Attendance Summary</div>
+                    <div className="card-title"> Attendance Summary</div>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16, marginBottom: 20 }}>
                         {[['Total Classes', attendance?.total || 0, '#4F46E5'], ['Attended', attendance?.attended || 0, '#22C55E'], ['Attendance %', `${attendance?.percent || 0}%`, attendance?.percent >= 75 ? '#22C55E' : '#EF4444']].map(([label, val, color]) => (
                             <div key={label} style={{ background: 'var(--lms-input-bg)', borderRadius: 10, padding: '16px', textAlign: 'center' }}>
@@ -466,10 +466,10 @@ function StudentDetail({ student, detail, loading, onBack }) {
                             <div className="progress-bar-wrap" style={{ height: 12 }}>
                                 <div className="progress-bar-fill" style={{ width: `${attendance.percent}%`, background: attendance.percent >= 75 ? 'linear-gradient(90deg, #22C55E, #16A34A)' : 'linear-gradient(90deg, #EF4444, #DC2626)' }} />
                             </div>
-                            {attendance.percent < 75 && <div style={{ fontSize: 12, color: '#EF4444', marginTop: 6 }}>⚠️ Below 75% attendance threshold</div>}
+                            {attendance.percent < 75 && <div style={{ fontSize: 12, color: '#EF4444', marginTop: 6 }}>️ Below 75% attendance threshold</div>}
                         </div>
                     )}
-                    {attendance?.total === 0 && <div className="empty-state"><div className="empty-icon">📋</div><p>No attendance records found.</p></div>}
+                    {attendance?.total === 0 && <div className="empty-state"><div className="empty-icon"></div><p>No attendance records found.</p></div>}
                 </div>
             )}
         </div>

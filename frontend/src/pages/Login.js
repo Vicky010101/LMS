@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { login } from '../api';
 import AuthCard from '../components/AuthCard';
@@ -100,11 +100,11 @@ export default function Login({ onLogin }) {
         <form onSubmit={handleSubmit} className="auth-form">
           {generalError && (
             <div className="alert alert-error">
-              <span className="alert-icon">⚠️</span>{generalError}
+              <span className="alert-icon">️</span>{generalError}
             </div>
           )}
           <InputField label="Email Address" type="email" name="email"
-            value={formData.email} onChange={handleChange} error={errors.email} icon="📧" required />
+            value={formData.email} onChange={handleChange} error={errors.email} icon="" required />
           <PasswordInput label="Password" name="password"
             value={formData.password} onChange={handleChange} error={errors.password} required />
           <div className="form-options">

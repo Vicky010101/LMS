@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 
 export default function OutputConsole({ output, status, isError, isLoading, executionTime }) {
     const getStatusColor = () => {
@@ -9,10 +9,10 @@ export default function OutputConsole({ output, status, isError, isLoading, exec
     };
 
     const getStatusIcon = () => {
-        if (!status) return '⬜';
-        if (status === 'Success' || status === 'Accepted') return '✅';
-        if (status === 'Compilation Error') return '⚠️';
-        return '❌';
+        if (!status) return '';
+        if (status === 'Success' || status === 'Accepted') return '';
+        if (status === 'Compilation Error') return '️';
+        return '';
     };
 
     return (
@@ -20,7 +20,7 @@ export default function OutputConsole({ output, status, isError, isLoading, exec
             {/* Console Header */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 16px', background: '#252526', borderBottom: '1px solid #3C3C3C', flexShrink: 0 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <span style={{ fontSize: 13, color: '#9CDCFE', fontWeight: 600 }}>▶ Output Console</span>
+                    <span style={{ fontSize: 13, color: '#9CDCFE', fontWeight: 600 }}> Output Console</span>
                     {status && (
                         <span style={{ fontSize: 12, fontWeight: 700, color: getStatusColor(), background: getStatusColor() + '22', padding: '2px 8px', borderRadius: 4 }}>
                             {getStatusIcon()} {status}
@@ -28,7 +28,7 @@ export default function OutputConsole({ output, status, isError, isLoading, exec
                     )}
                 </div>
                 {executionTime && (
-                    <span style={{ fontSize: 11, color: '#6A9955' }}>⏱ {executionTime}</span>
+                    <span style={{ fontSize: 11, color: '#6A9955' }}> {executionTime}</span>
                 )}
             </div>
 
@@ -45,7 +45,7 @@ export default function OutputConsole({ output, status, isError, isLoading, exec
                     </pre>
                 ) : (
                     <div style={{ color: '#4A4A4A', fontStyle: 'italic', fontSize: 13 }}>
-                        Click <span style={{ color: '#22C55E', fontStyle: 'normal', fontWeight: 600 }}>▶ Run</span> to execute your code
+                        Click <span style={{ color: '#22C55E', fontStyle: 'normal', fontWeight: 600 }}> Run</span> to execute your code
                     </div>
                 )}
             </div>

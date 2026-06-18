@@ -4,7 +4,7 @@ import { getStudentProfile, updateStudentProfile, uploadProfileImage, uploadResu
 
 const API_BASE = process.env.REACT_APP_API_URL
     ? process.env.REACT_APP_API_URL.replace(/\/api\/?$/, '') + '/api'
-    : (process.env.REACT_APP_API_BASE || "http://localhost:5001/api");
+    : "http://localhost:5001/api";
 const SERVER = API_BASE.replace("/api", "");
 
 const SECTIONS = [
@@ -155,7 +155,7 @@ export default function Settings({ user, onLogout }) {
                                             <div style={{ width: 80, height: 80, borderRadius: "50%", border: "3px solid var(--lms-card)", overflow: "hidden", background: "linear-gradient(135deg,#4F46E5,#7C3AED)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, fontWeight: 800, color: "#fff" }}>
                                                 {profileImg ? <img src={profileImg} alt="profile" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : (user?.name?.[0]?.toUpperCase())}
                                             </div>
-                                            <button onClick={() => imgRef.current?.click()} style={{ position: "absolute", bottom: 0, right: 0, width: 24, height: 24, borderRadius: "50%", background: "#4F46E5", border: "2px solid var(--lms-card)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11 }}>✏️</button>
+                                            <button onClick={() => imgRef.current?.click()} style={{ position: "absolute", bottom: 0, right: 0, width: 24, height: 24, borderRadius: "50%", background: "#4F46E5", border: "2px solid var(--lms-card)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11 }}>️</button>
                                             <input ref={imgRef} type="file" accept="image/*" style={{ display: "none" }} onChange={handleImageChange} />
                                         </div>
                                     </div>

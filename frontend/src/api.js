@@ -1,11 +1,6 @@
 const API_BASE = process.env.REACT_APP_API_URL
   ? process.env.REACT_APP_API_URL.replace(/\/api\/?$/, '') + '/api'
-  : (process.env.REACT_APP_API_BASE || 'http://localhost:5001/api');
-
-// Debug: log API base in development
-if (process.env.NODE_ENV !== 'production') {
-  console.log('🔗 API_BASE:', API_BASE);
-}
+  : 'http://localhost:5001/api';
 
 const h = (token) => ({ 'Content-Type': 'application/json', ...(token ? { 'x-auth-token': token } : {}) });
 const t = () => localStorage.getItem('token');
@@ -178,7 +173,7 @@ export const getTest = (id) =>
   fetch(`${API_BASE}/tests/${id}`, { headers: h(t()) }).then(r => r.json());
 
 export const startTest = (id) =>
-  fetch(`${API_BASE}/tests/${id}/start`, { method: 'POST', headers: h(t()) })
+  fetch(`${API_BASE}/tests/${id}/start`, { method: 'POST', headers: h(t()), body: JSON.stringify({}) })
     .then(async r => { const data = await r.json(); return { ...data, _httpStatus: r.status }; });
 
 export const submitTest = (id, data) =>
@@ -274,3 +269,32 @@ export const leaveLiveClass = (id) =>
 
 export const getLiveClassAttendance = (id) =>
   fetch(`${API_BASE}/live-classes/${id}/attendance`, { headers: h(t()) }).then(r => r.json());
+
+// AI Assistant
+export const aiCodingHelp = (payload) =>
+  fetch(`${API_BASE}/ai/coding-help`, { method: 'POST', headers: h(t()), body: JSON.stringify(payload) }).then(r => r.json());
+
+export const aiChat = (message) =>
+  fetch(`${API_BASE}/ai/chat`, { method: 'POST', headers: h(t()), body: JSON.stringify({ message }) }).then(r => r.json());
+
+export const getAiHistory = (problemId) =>
+  fetch(`${API_BASE}/ai/history/${problemId}`, { headers: h(t()) }).then(r => r.json());
+
+export const getAiStatus = () =>
+  fetch(`${API_BASE}/ai/status`).then(r => r.json());
+
+// Ed Bot
+export const edBotSendMessage = (message, sessionId) =>
+  fetch(`${API_BASE}/edbot/chat`, { method: 'POST', headers: h(t()), body: JSON.stringify({ message, sessionId }) }).then(r => r.json());
+
+export const edBotGetSessions = () =>
+  fetch(`${API_BASE}/edbot/sessions`, { headers: h(t()) }).then(r => r.json());
+
+export const edBotGetSession = (sessionId) =>
+  fetch(`${API_BASE}/edbot/session/${sessionId}`, { headers: h(t()) }).then(r => r.json());
+
+export const edBotDeleteSession = (sessionId) =>
+  fetch(`${API_BASE}/edbot/session/${sessionId}`, { method: 'DELETE', headers: h(t()) }).then(r => r.json());
+
+export const edBotDeleteAll = () =>
+  fetch(`${API_BASE}/edbot/sessions/all`, { method: 'DELETE', headers: h(t()) }).then(r => r.json());

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../styles/landing.css';
 
@@ -37,23 +37,23 @@ const TESTIMONIALS = [
 ];
 
 const COURSES = [
-    { icon: '☕', title: 'Java Programming', students: '12,400+', rating: 4.8, duration: '12 hrs', level: 'Beginner', color: '#FF6B35', img: 'https://tse2.mm.bing.net/th/id/OIP.bbYw9a3fwTgtqUn9c0bU9wHaEc?pid=Api&P=0&h=180' },
-    { icon: '🐍', title: 'Python Programming', students: '18,200+', rating: 4.9, duration: '10 hrs', level: 'Beginner', color: '#3776AB', img: 'https://wallpaperbat.com/img/9677020-i-redesign-the-python-logo-to-make-it.png' },
-    { icon: '🌐', title: 'MERN Stack', students: '9,800+', rating: 4.7, duration: '20 hrs', level: 'Intermediate', color: '#61DAFB', img: 'https://tse1.mm.bing.net/th/id/OIP.nFIbaut64KQars166Yz9WgHaD_?pid=Api&P=0&h=180' },
-    { icon: '🔢', title: 'Data Structures & Algorithms', students: '15,600+', rating: 4.9, duration: '15 hrs', level: 'Intermediate', color: '#8B5CF6', img: 'https://miro.medium.com/v2/resize:fit:752/0*XN7kA2hIxCeOi6B_.png' },
-    { icon: '🧠', title: 'Aptitude & Reasoning', students: '22,000+', rating: 4.6, duration: '6 hrs', level: 'Beginner', color: '#F59E0B', img: 'https://i.ytimg.com/vi/_QgPw2oqwB4/maxresdefault.jpg' },
-    { icon: '💻', title: 'Web Development', students: '11,300+', rating: 4.8, duration: '8 hrs', level: 'Beginner', color: '#06B6D4', img: 'https://tse1.mm.bing.net/th/id/OIP.nFIbaut64KQars166Yz9WgHaD_?pid=Api&P=0&h=180' },
+    { icon: '', title: 'Java Programming', students: '12,400+', rating: 4.8, duration: '12 hrs', level: 'Beginner', color: '#FF6B35', img: 'https://tse2.mm.bing.net/th/id/OIP.bbYw9a3fwTgtqUn9c0bU9wHaEc?pid=Api&P=0&h=180' },
+    { icon: '', title: 'Python Programming', students: '18,200+', rating: 4.9, duration: '10 hrs', level: 'Beginner', color: '#3776AB', img: 'https://wallpaperbat.com/img/9677020-i-redesign-the-python-logo-to-make-it.png' },
+    { icon: '', title: 'MERN Stack', students: '9,800+', rating: 4.7, duration: '20 hrs', level: 'Intermediate', color: '#61DAFB', img: 'https://tse1.mm.bing.net/th/id/OIP.nFIbaut64KQars166Yz9WgHaD_?pid=Api&P=0&h=180' },
+    { icon: '', title: 'Data Structures & Algorithms', students: '15,600+', rating: 4.9, duration: '15 hrs', level: 'Intermediate', color: '#8B5CF6', img: 'https://miro.medium.com/v2/resize:fit:752/0*XN7kA2hIxCeOi6B_.png' },
+    { icon: '', title: 'Aptitude & Reasoning', students: '22,000+', rating: 4.6, duration: '6 hrs', level: 'Beginner', color: '#F59E0B', img: 'https://i.ytimg.com/vi/_QgPw2oqwB4/maxresdefault.jpg' },
+    { icon: '', title: 'Web Development', students: '11,300+', rating: 4.8, duration: '8 hrs', level: 'Beginner', color: '#06B6D4', img: 'https://tse1.mm.bing.net/th/id/OIP.nFIbaut64KQars166Yz9WgHaD_?pid=Api&P=0&h=180' },
 ];
 
 const FEATURES = [
-    { icon: '🎓', title: 'Portal Courses', desc: 'Self-paced learning with theory, examples, and built-in quizzes for every module.' },
-    { icon: '👨‍🏫', title: 'Faculty Courses', desc: 'Live courses created by expert faculty with video modules and assignments.' },
-    { icon: '💻', title: 'Coding Practice', desc: 'LeetCode-style coding platform with Monaco Editor and instant compiler feedback.' },
-    { icon: '⚡', title: 'Online Compiler', desc: 'Run Python, Java, JavaScript, and C++ code directly in the browser.' },
-    { icon: '📝', title: 'Quizzes & Tests', desc: 'MCQ quizzes, timed tests, and proctored assessments with auto-evaluation.' },
-    { icon: '📊', title: 'Progress Analytics', desc: 'Track your learning journey with detailed performance charts and insights.' },
-    { icon: '🔒', title: 'Proctored Exams', desc: 'Fullscreen webcam-monitored tests with anti-cheating detection.' },
-    { icon: '🏆', title: 'Leaderboards', desc: 'Compete with peers, earn points, and climb the coding leaderboard.' },
+    { icon: '', title: 'Portal Courses', desc: 'Self-paced learning with theory, examples, and built-in quizzes for every module.' },
+    { icon: '‍', title: 'Faculty Courses', desc: 'Live courses created by expert faculty with video modules and assignments.' },
+    { icon: '', title: 'Coding Practice', desc: 'LeetCode-style coding platform with Monaco Editor and instant compiler feedback.' },
+    { icon: '', title: 'Online Compiler', desc: 'Run Python, Java, JavaScript, and C++ code directly in the browser.' },
+    { icon: '', title: 'Quizzes & Tests', desc: 'MCQ quizzes, timed tests, and proctored assessments with auto-evaluation.' },
+    { icon: '', title: 'Progress Analytics', desc: 'Track your learning journey with detailed performance charts and insights.' },
+    { icon: '', title: 'Proctored Exams', desc: 'Fullscreen webcam-monitored tests with anti-cheating detection.' },
+    { icon: '', title: 'Leaderboards', desc: 'Compete with peers, earn points, and climb the coding leaderboard.' },
 ];
 
 export default function LandingPage() {
@@ -108,7 +108,7 @@ print(is_prime(4))   # False`;
             <nav className={`lp-nav ${scrolled ? 'lp-nav-scrolled' : ''}`}>
                 <div className="lp-nav-inner">
                     <div className="lp-logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-                        <span className="lp-logo-icon">🎓</span>
+                        <span className="lp-logo-icon"></span>
                         <span className="lp-logo-text">EduLearn</span>
                     </div>
                     <div className={`lp-nav-links ${menuOpen ? 'open' : ''}`}>
@@ -121,7 +121,7 @@ print(is_prime(4))   # False`;
                         <button className="lp-btn-primary" onClick={() => navigate('/signup')}>Get Started Free</button>
                     </div>
                     <button className="lp-hamburger" onClick={() => setMenuOpen(m => !m)}>
-                        {menuOpen ? '✕' : '☰'}
+                        {menuOpen ? '✕' : ''}
                     </button>
                 </div>
             </nav>
@@ -134,7 +134,7 @@ print(is_prime(4))   # False`;
                     <div className="lp-orb lp-orb-3" />
                 </div>
                 <div className="lp-hero-content">
-                    <div className="lp-hero-badge">🚀 India's #1 IT Learning Platform</div>
+                    <div className="lp-hero-badge"> India's #1 IT Learning Platform</div>
                     <h1 className="lp-hero-title">
                         Learn. Practice.<br />
                         <span className="lp-gradient-text">Crack Your Dream Career.</span>
@@ -145,10 +145,10 @@ print(is_prime(4))   # False`;
                     </p>
                     <div className="lp-hero-btns">
                         <button className="lp-btn-hero-primary" onClick={() => navigate('/signup')}>
-                            🚀 Start Learning Free
+                             Start Learning Free
                         </button>
                         <button className="lp-btn-hero-ghost" onClick={() => scrollTo('courses')}>
-                            📚 Explore Courses
+                             Explore Courses
                         </button>
                     </div>
                     <div className="lp-hero-stats">
@@ -173,9 +173,9 @@ print(is_prime(4))   # False`;
                             <span style={{ color: '#22C55E' }}>False</span>
                         </div>
                     </div>
-                    <div className="lp-float-card lp-float-1">✅ Test Passed 3/3</div>
-                    <div className="lp-float-card lp-float-2">🏆 +10 Points Earned</div>
-                    <div className="lp-float-card lp-float-3">📊 Progress: 78%</div>
+                    <div className="lp-float-card lp-float-1"> Test Passed 3/3</div>
+                    <div className="lp-float-card lp-float-2"> +10 Points Earned</div>
+                    <div className="lp-float-card lp-float-3"> Progress: 78%</div>
                 </div>
             </section>
 
@@ -198,7 +198,7 @@ print(is_prime(4))   # False`;
             {/* ── FEATURES ── */}
             <section id="features" className="lp-section">
                 <div className="lp-section-inner">
-                    <div className="lp-section-badge">✨ Platform Features</div>
+                    <div className="lp-section-badge"> Platform Features</div>
                     <h2 className="lp-section-title">Everything You Need to Succeed</h2>
                     <p className="lp-section-sub">A complete learning ecosystem — from beginner courses to advanced coding contests.</p>
                     <div className="lp-features-grid">
@@ -216,7 +216,7 @@ print(is_prime(4))   # False`;
             {/* ── COURSES ── */}
             <section id="courses" className="lp-section lp-section-dark">
                 <div className="lp-section-inner">
-                    <div className="lp-section-badge">📚 Popular Courses</div>
+                    <div className="lp-section-badge"> Popular Courses</div>
                     <h2 className="lp-section-title" style={{ color: '#E2E8F0' }}>Start Learning Today</h2>
                     <p className="lp-section-sub" style={{ color: '#94A3B8' }}>Industry-relevant courses designed by experts to get you job-ready.</p>
                     <div className="lp-courses-grid">
@@ -238,9 +238,9 @@ print(is_prime(4))   # False`;
                                     <div className="lp-course-level" style={{ color: c.color }}>{c.level}</div>
                                     <h3 className="lp-course-title">{c.title}</h3>
                                     <div className="lp-course-meta">
-                                        <span>⭐ {c.rating}</span>
-                                        <span>👥 {c.students}</span>
-                                        <span>⏱ {c.duration}</span>
+                                        <span> {c.rating}</span>
+                                        <span> {c.students}</span>
+                                        <span> {c.duration}</span>
                                     </div>
                                     <button className="lp-course-btn" style={{ borderColor: c.color, color: c.color }}>Enroll Free →</button>
                                 </div>
@@ -254,7 +254,7 @@ print(is_prime(4))   # False`;
             <section id="coding" className="lp-section">
                 <div className="lp-section-inner lp-coding-section">
                     <div className="lp-coding-text">
-                        <div className="lp-section-badge">💻 Coding Platform</div>
+                        <div className="lp-section-badge"> Coding Platform</div>
                         <h2 className="lp-section-title">Practice Like a Pro</h2>
                         <p className="lp-section-sub">Our built-in coding platform lets you solve problems, run code instantly, and track your progress — just like LeetCode and HackerRank.</p>
                         <ul className="lp-coding-features">
@@ -270,7 +270,7 @@ print(is_prime(4))   # False`;
                         <div className="lp-editor-mock">
                             <div className="lp-editor-header">
                                 <span className="lp-dot red" /><span className="lp-dot yellow" /><span className="lp-dot green" />
-                                <span style={{ marginLeft: 8, fontSize: 12, color: '#64748B' }}>Check Prime — Easy • ⭐ 10 pts</span>
+                                <span style={{ marginLeft: 8, fontSize: 12, color: '#64748B' }}>Check Prime — Easy •  10 pts</span>
                             </div>
                             <div className="lp-editor-body">
                                 <div className="lp-editor-problem">
@@ -295,7 +295,7 @@ print(is_prime(n))`}</pre>
                                 </div>
                             </div>
                             <div className="lp-editor-footer">
-                                <span style={{ color: '#22C55E', fontSize: 12, fontWeight: 700 }}>✅ All 3 test cases passed</span>
+                                <span style={{ color: '#22C55E', fontSize: 12, fontWeight: 700 }}> All 3 test cases passed</span>
                                 <span style={{ color: '#64748B', fontSize: 11 }}>Runtime: 124ms</span>
                             </div>
                         </div>
@@ -306,15 +306,15 @@ print(is_prime(n))`}</pre>
             {/* ── TESTS & QUIZZES ── */}
             <section className="lp-section lp-section-dark">
                 <div className="lp-section-inner">
-                    <div className="lp-section-badge">🧪 Assessments</div>
+                    <div className="lp-section-badge"> Assessments</div>
                     <h2 className="lp-section-title" style={{ color: '#E2E8F0' }}>Test Your Knowledge</h2>
                     <p className="lp-section-sub" style={{ color: '#94A3B8' }}>From quick MCQ quizzes to full proctored exams — we have it all.</p>
                     <div className="lp-tests-grid">
                         {[
-                            { icon: '📝', title: 'MCQ Quizzes', desc: 'Instant auto-evaluated quizzes after every module with score tracking.', color: '#4F46E5' },
-                            { icon: '🧪', title: 'Proctored Tests', desc: 'Fullscreen webcam-monitored exams with anti-cheating detection.', color: '#EF4444' },
-                            { icon: '💻', title: 'Coding Contests', desc: 'Timed coding challenges with hidden test cases and leaderboards.', color: '#22C55E' },
-                            { icon: '📊', title: 'Analytics', desc: 'Detailed performance reports with weak area identification.', color: '#F59E0B' },
+                            { icon: '', title: 'MCQ Quizzes', desc: 'Instant auto-evaluated quizzes after every module with score tracking.', color: '#4F46E5' },
+                            { icon: '', title: 'Proctored Tests', desc: 'Fullscreen webcam-monitored exams with anti-cheating detection.', color: '#EF4444' },
+                            { icon: '', title: 'Coding Contests', desc: 'Timed coding challenges with hidden test cases and leaderboards.', color: '#22C55E' },
+                            { icon: '', title: 'Analytics', desc: 'Detailed performance reports with weak area identification.', color: '#F59E0B' },
                         ].map(t => (
                             <div key={t.title} className="lp-test-card" style={{ borderTop: `3px solid ${t.color}` }}>
                                 <div style={{ fontSize: 36, marginBottom: 12 }}>{t.icon}</div>
@@ -329,18 +329,18 @@ print(is_prime(n))`}</pre>
             {/* ── WHY CHOOSE US ── */}
             <section id="about" className="lp-section">
                 <div className="lp-section-inner">
-                    <div className="lp-section-badge">🏆 Why EduLearn</div>
+                    <div className="lp-section-badge"> Why EduLearn</div>
                     <h2 className="lp-section-title">Traditional Learning vs EduLearn</h2>
                     <div className="lp-compare-grid">
                         <div className="lp-compare-card lp-compare-old">
-                            <h3>❌ Traditional Learning</h3>
+                            <h3> Traditional Learning</h3>
                             <ul>
                                 {['Passive video watching', 'No coding practice', 'No real-time feedback', 'No progress tracking', 'Boring static content', 'No proctored tests', 'No analytics'].map(i => <li key={i}>{i}</li>)}
                             </ul>
                         </div>
                         <div className="lp-compare-vs">VS</div>
                         <div className="lp-compare-card lp-compare-new">
-                            <h3>✅ EduLearn Platform</h3>
+                            <h3> EduLearn Platform</h3>
                             <ul>
                                 {['Interactive coding practice', 'Monaco Editor + Compiler', 'Instant test case feedback', 'Real-time progress analytics', 'Theory + Examples + Quizzes', 'Proctored webcam exams', 'AI-style performance insights'].map(i => <li key={i}>{i}</li>)}
                             </ul>
@@ -352,7 +352,7 @@ print(is_prime(n))`}</pre>
             {/* ── TESTIMONIALS ── */}
             <section className="lp-section lp-section-dark">
                 <div className="lp-section-inner">
-                    <div className="lp-section-badge">💬 Student Reviews</div>
+                    <div className="lp-section-badge"> Student Reviews</div>
                     <h2 className="lp-section-title" style={{ color: '#E2E8F0' }}>What Our Students Say</h2>
                     <div className="lp-testimonial-wrap">
                         <div className="lp-testimonial-card">
@@ -360,7 +360,7 @@ print(is_prime(n))`}</pre>
                             <p className="lp-testimonial-text">"{TESTIMONIALS[testimonialIdx].text}"</p>
                             <div className="lp-testimonial-name">{TESTIMONIALS[testimonialIdx].name}</div>
                             <div className="lp-testimonial-role">{TESTIMONIALS[testimonialIdx].role}</div>
-                            <div className="lp-testimonial-stars">⭐⭐⭐⭐⭐</div>
+                            <div className="lp-testimonial-stars"></div>
                         </div>
                         <div className="lp-testimonial-dots">
                             {TESTIMONIALS.map((_, i) => (
@@ -379,7 +379,7 @@ print(is_prime(n))`}</pre>
                     <h2 className="lp-cta-title">Ready to Start Your Journey?</h2>
                     <p className="lp-cta-sub">Join 10,000+ students already learning on EduLearn. It's completely free to get started.</p>
                     <div className="lp-cta-btns">
-                        <button className="lp-btn-cta-primary" onClick={() => navigate('/signup')}>🚀 Create Free Account</button>
+                        <button className="lp-btn-cta-primary" onClick={() => navigate('/signup')}> Create Free Account</button>
                         <button className="lp-btn-cta-ghost" onClick={() => navigate('/login')}>Already have an account? Login →</button>
                     </div>
                 </div>
@@ -390,14 +390,14 @@ print(is_prime(n))`}</pre>
                 <div className="lp-footer-inner">
                     <div className="lp-footer-brand">
                         <div className="lp-logo" style={{ marginBottom: 12 }}>
-                            <span className="lp-logo-icon">🎓</span>
+                            <span className="lp-logo-icon"></span>
                             <span className="lp-logo-text">EduLearn</span>
                         </div>
                         <p style={{ fontSize: 13, color: '#64748B', lineHeight: 1.7, maxWidth: 260 }}>
                             India's leading IT preparation platform. Learn, practice, and crack your dream career.
                         </p>
                         <div className="lp-footer-social">
-                            {['🐦', '💼', '📘', '📸'].map((icon, i) => (
+                            {['', '', '', ''].map((icon, i) => (
                                 <button key={i} className="lp-social-btn">{icon}</button>
                             ))}
                         </div>
@@ -419,7 +419,7 @@ print(is_prime(n))`}</pre>
                 </div>
                 <div className="lp-footer-bottom">
                     <span>© 2025 EduLearn LMS. All rights reserved.</span>
-                    <span>Made with ❤️ for learners everywhere</span>
+                    <span>Made with ️ for learners everywhere</span>
                 </div>
             </footer>
         </div>

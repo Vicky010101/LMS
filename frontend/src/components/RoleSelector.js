@@ -1,10 +1,10 @@
-import React from 'react';
+﻿import React from 'react';
 import '../styles/auth.css';
 
 export default function RoleSelector({ value, onChange, error }) {
     const roles = [
-        { value: 'student', label: 'Student', icon: '🎓', description: 'Learn and practice coding' },
-        { value: 'faculty', label: 'Faculty', icon: '👨‍🏫', description: 'Teach and manage courses' }
+        { value: 'student', label: 'Student', icon: '', description: 'Learn and practice coding' },
+        { value: 'faculty', label: 'Faculty', icon: '‍', description: 'Teach and manage courses' }
     ];
 
     return (

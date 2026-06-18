@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { getFacultyTests, createTest, updateTest, deleteTest, getTestSubmissions } from '../api';
 
 const EMPTY_TEST = {
@@ -32,7 +32,25 @@ export default function FacultySetTest({ onBack }) {
 
     const handleSave = async () => {
         if (!form.title || !form.startTime || !form.endTime) return showToast('Fill title, start time, and end time', 'error');
-        const res = editId ? await updateTest(editId, form) : await createTest(form);
+        // Convert datetime-local strings to proper ISO — datetime-local gives local time, new Date() converts to UTC
+        const payload = {
+            title: form.title,
+            description: form.description,
+            instructions: form.instructions,
+            testType: form.testType,
+            category: form.category,
+            difficulty: form.difficulty,
+            duration: form.duration,
+            startTime: new Date(form.startTime).toISOString(),
+            endTime: new Date(form.endTime).toISOString(),
+            passingMarks: form.passingMarks,
+            assignedTo: form.assignedTo,
+            assignedStudents: form.assignedStudents || [],
+            mcqQuestions: form.mcqQuestions,
+            codingQuestions: form.codingQuestions,
+            isPublished: form.isPublished,
+        };
+        const res = editId ? await updateTest(editId, payload) : await createTest(payload);
         if (res._id) {
             showToast(editId ? 'Test updated!' : 'Test created!');
             loadTests(); setView('list'); setEditId(null); setForm(EMPTY_TEST);
@@ -40,7 +58,15 @@ export default function FacultySetTest({ onBack }) {
     };
 
     const handleEdit = (test) => {
-        setForm({ ...test, startTime: test.startTime?.slice(0, 16) || '', endTime: test.endTime?.slice(0, 16) || '' });
+        // Convert UTC ISO dates to local datetime-local format (YYYY-MM-DDTHH:mm)
+        const toLocalDT = (isoStr) => {
+            if (!isoStr) return '';
+            const d = new Date(isoStr);
+            // Pad to local time in datetime-local format
+            const pad = (n) => String(n).padStart(2, '0');
+            return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        };
+        setForm({ ...test, startTime: toLocalDT(test.startTime), endTime: toLocalDT(test.endTime) });
         setEditId(test._id); setView('create'); setActiveSection('details');
     };
 
@@ -50,7 +76,7 @@ export default function FacultySetTest({ onBack }) {
     };
 
     const handlePublish = async (test) => {
-        const res = await updateTest(test._id, { ...test, isPublished: !test.isPublished });
+        const res = await updateTest(test._id, { isPublished: !test.isPublished });
         if (res._id) { showToast(res.isPublished ? 'Test published!' : 'Test unpublished'); loadTests(); }
     };
 
@@ -86,7 +112,7 @@ export default function FacultySetTest({ onBack }) {
                 <button className="btn-outline" onClick={() => setView('list')} style={{ padding: '7px 14px' }}>← Back</button>
                 <div><div className="page-title">Submissions — {selectedTest?.title}</div><div className="page-sub">{submissions.length} submissions</div></div>
             </div>
-            {submissions.length === 0 ? <div className="empty-state"><div className="empty-icon">📋</div><p>No submissions yet.</p></div> : (
+            {submissions.length === 0 ? <div className="empty-state"><div className="empty-icon"></div><p>No submissions yet.</p></div> : (
                 <div className="card">
                     <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                         <thead><tr style={{ borderBottom: '2px solid var(--border)' }}>
@@ -115,12 +141,12 @@ export default function FacultySetTest({ onBack }) {
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
                 <button className="btn-outline" onClick={() => { setView('list'); setEditId(null); setForm(EMPTY_TEST); }} style={{ padding: '7px 14px' }}>← Back</button>
                 <div style={{ flex: 1 }}><div className="page-title">{editId ? 'Edit Test' : 'Create New Test'}</div><div className="page-sub">Total marks: {totalMarks}</div></div>
-                <button className="btn-primary" onClick={handleSave}>💾 Save Test</button>
+                <button className="btn-primary" onClick={handleSave}> Save Test</button>
             </div>
 
             {/* Section Tabs */}
             <div className="tabs" style={{ marginBottom: 20 }}>
-                {[['details', '📋 Details'], ['mcq', `❓ MCQ (${form.mcqQuestions.length})`], ['coding', `💻 Coding (${form.codingQuestions.length})`]].map(([id, label]) => (
+                {[['details', ' Details'], ['mcq', ` MCQ (${form.mcqQuestions.length})`], ['coding', ` Coding (${form.codingQuestions.length})`]].map(([id, label]) => (
                     (id === 'mcq' && !['MCQ', 'Mixed'].includes(form.testType)) ||
                         (id === 'coding' && !['Coding', 'Mixed'].includes(form.testType)) ? null :
                         <button key={id} className={`tab-btn ${activeSection === id ? 'active' : ''}`} onClick={() => setActiveSection(id)}>{label}</button>
@@ -164,7 +190,7 @@ export default function FacultySetTest({ onBack }) {
                         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)' }}>{form.mcqQuestions.length} MCQ Questions</div>
                         <button className="btn-primary" onClick={addMCQ}>+ Add Question</button>
                     </div>
-                    {form.mcqQuestions.length === 0 && <div className="empty-state"><div className="empty-icon">❓</div><p>No MCQ questions yet.</p></div>}
+                    {form.mcqQuestions.length === 0 && <div className="empty-state"><div className="empty-icon"></div><p>No MCQ questions yet.</p></div>}
                     {form.mcqQuestions.map((q, qi) => (
                         <div key={qi} className="card" style={{ marginBottom: 14 }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10 }}>
@@ -180,7 +206,7 @@ export default function FacultySetTest({ onBack }) {
                                     </div>
                                 ))}
                             </div>
-                            <div style={{ fontSize: 11, color: '#64748B', marginBottom: 10 }}>✅ Select radio = correct answer</div>
+                            <div style={{ fontSize: 11, color: '#64748B', marginBottom: 10 }}> Select radio = correct answer</div>
                             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
                                 <div><label style={lbl}>Marks</label><input style={inp} type="number" value={q.marks} onChange={e => updateMCQ(qi, 'marks', Number(e.target.value))} /></div>
                                 <div><label style={lbl}>Negative Mark</label><input style={inp} type="number" value={q.negativeMark} onChange={e => updateMCQ(qi, 'negativeMark', Number(e.target.value))} /></div>
@@ -197,7 +223,7 @@ export default function FacultySetTest({ onBack }) {
                         <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)' }}>{form.codingQuestions.length} Coding Questions</div>
                         <button className="btn-primary" onClick={addCoding}>+ Add Problem</button>
                     </div>
-                    {form.codingQuestions.length === 0 && <div className="empty-state"><div className="empty-icon">💻</div><p>No coding questions yet.</p></div>}
+                    {form.codingQuestions.length === 0 && <div className="empty-state"><div className="empty-icon"></div><p>No coding questions yet.</p></div>}
                     {form.codingQuestions.map((q, qi) => (
                         <div key={qi} className="card" style={{ marginBottom: 14 }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10 }}>
@@ -241,11 +267,11 @@ export default function FacultySetTest({ onBack }) {
         <div className="lms-page">
             {toast && <div className={`toast toast-${toast.type}`}>{toast.msg}</div>}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 24 }}>
-                <div><div className="page-title">🧪 Set Tests</div><div className="page-sub">Create and manage online assessments</div></div>
+                <div><div className="page-title"> Set Tests</div><div className="page-sub">Create and manage online assessments</div></div>
                 <button className="btn-primary" onClick={() => { setForm(EMPTY_TEST); setEditId(null); setView('create'); setActiveSection('details'); }}>+ Create Test</button>
             </div>
             {tests.length === 0 ? (
-                <div className="empty-state"><div className="empty-icon">🧪</div><p>No tests created yet.</p></div>
+                <div className="empty-state"><div className="empty-icon"></div><p>No tests created yet.</p></div>
             ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                     {tests.map(test => {
@@ -264,14 +290,14 @@ export default function FacultySetTest({ onBack }) {
                                         <span style={{ padding: '2px 8px', borderRadius: 5, fontSize: 11, fontWeight: 700, background: test.isPublished ? '#DCFCE7' : '#FEF3C7', color: test.isPublished ? '#166534' : '#92400E' }}>{test.isPublished ? 'Published' : 'Draft'}</span>
                                     </div>
                                     <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
-                                        {test.testType} • ⏱ {test.duration}min • ⭐ {totalM} marks • 📅 {new Date(test.startTime).toLocaleString()}
+                                        {test.testType} &bull; {test.duration}min &bull; {totalM} marks &bull; <span style={{ color: '#6366F1', fontWeight: 600 }}>{new Date(test.startTime).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true })}</span>
                                     </div>
                                 </div>
                                 <div style={{ display: 'flex', gap: 8, flexShrink: 0 }}>
-                                    <button className="btn-sm btn-view" onClick={() => handleViewSubmissions(test)}>📊 Results</button>
-                                    <button className="btn-sm btn-outline" onClick={() => handlePublish(test)}>{test.isPublished ? '📤 Unpublish' : '🚀 Publish'}</button>
-                                    <button className="btn-sm btn-edit" onClick={() => handleEdit(test)}>✏️ Edit</button>
-                                    <button className="btn-sm btn-red" onClick={() => handleDelete(test._id)}>🗑️</button>
+                                    <button className="btn-sm btn-view" onClick={() => handleViewSubmissions(test)}> Results</button>
+                                    <button className="btn-sm btn-outline" onClick={() => handlePublish(test)}>{test.isPublished ? ' Unpublish' : ' Publish'}</button>
+                                    <button className="btn-sm btn-edit" onClick={() => handleEdit(test)}>️ Edit</button>
+                                    <button className="btn-sm btn-red" onClick={() => handleDelete(test._id)}>️</button>
                                 </div>
                             </div>
                         );

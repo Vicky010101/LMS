@@ -17,7 +17,6 @@ backend/.env
 # Keep example files
 !frontend/.env.example
 !backend/.env.example
-!frontend/.env.production
 
 # Build outputs
 frontend/build/
@@ -56,3 +55,10 @@ Thumbs.db
 # Coverage
 coverage/
 .nyc_output/
+
+# Additional env files
+frontend/.env.production
+frontend/.env.development
+backend/.env.production
+fix_emojis.py
+test_smtp.js

@@ -26,7 +26,9 @@ router.get('/student/available', auth, async (req, res) => {
             isPublished: true,
             endTime: { $gt: now },
             $or: [{ assignedTo: 'all' }, { assignedStudents: req.user.id }],
-        }).select('-mcqQuestions.correctAnswer -codingQuestions.testCases').sort({ startTime: 1 });
+        })
+            .select('-mcqQuestions.correctAnswer -codingQuestions.testCases')
+            .sort({ startTime: 1 });
         res.json(tests);
     } catch (err) { res.status(500).json({ msg: 'Server error' }); }
 });
@@ -66,13 +68,25 @@ router.post('/', auth, facultyOnly, async (req, res) => {
 // Faculty: update test
 router.put('/:id', auth, facultyOnly, async (req, res) => {
     try {
+        // Strip MongoDB internal fields that should never be overwritten
+        const { _id, __v, createdAt, updatedAt, facultyId, ...updates } = req.body;
+
+        // Convert startTime/endTime strings to Date objects if present
+        if (updates.startTime) updates.startTime = new Date(updates.startTime);
+        if (updates.endTime) updates.endTime = new Date(updates.endTime);
+
         const test = await Test.findOneAndUpdate(
             { _id: req.params.id, facultyId: req.user.id },
-            req.body, { new: true }
+            { $set: updates },
+            { new: true, runValidators: true }
         );
         if (!test) return res.status(404).json({ msg: 'Not found' });
+        console.log(`[Tests] Updated test ${req.params.id}: startTime=${test.startTime}, endTime=${test.endTime}, published=${test.isPublished}`);
         res.json(test);
-    } catch (err) { res.status(500).json({ msg: 'Server error' }); }
+    } catch (err) {
+        console.error('[Tests] Update error:', err.message);
+        res.status(500).json({ msg: 'Server error', error: err.message });
+    }
 });
 
 // Faculty: delete test
@@ -116,14 +130,22 @@ router.post('/:id/start', auth, async (req, res) => {
         const now = new Date();
         if (now > test.endTime) return res.status(400).json({ msg: 'Test has ended' });
 
+        console.log(`[Tests] Student ${req.user.id} starting test ${req.params.id}`);
+
         let sub = await TestSubmission.findOne({ studentId: req.user.id, testId: req.params.id });
         if (sub && sub.resultStatus !== 'Pending') return res.status(400).json({ msg: 'Already submitted' });
         if (!sub) {
             sub = new TestSubmission({ studentId: req.user.id, testId: req.params.id, startedAt: now });
             await sub.save();
+            console.log(`[Tests] Created new submission ${sub._id} for student ${req.user.id}`);
+        } else {
+            console.log(`[Tests] Resuming existing submission ${sub._id} for student ${req.user.id}`);
         }
         res.json(sub);
-    } catch (err) { res.status(500).json({ msg: 'Server error' }); }
+    } catch (err) {
+        console.error('[Tests] Start test error:', err.message);
+        res.status(500).json({ msg: 'Server error', error: err.message });
+    }
 });
 
 // Track tab switch

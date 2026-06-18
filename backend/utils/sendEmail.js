@@ -39,10 +39,16 @@ const sendEmail = async (options) => {
 
         // Email options
         const mailOptions = {
-            from: `EduLearn LMS <${process.env.EMAIL_USER || 'noreply@edulearn.com'}>`,
+            from: `"EduLearn LMS" <${process.env.EMAIL_USER || 'noreply@edulearn.com'}>`,
             to: options.email,
             subject: options.subject,
-            html: options.message
+            text: options.message.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim(),
+            html: options.message,
+            headers: {
+                'X-Priority': '1',
+                'X-MSMail-Priority': 'High',
+                'Importance': 'high'
+            }
         };
 
         // Send email

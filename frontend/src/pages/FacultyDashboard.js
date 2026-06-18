@@ -1,4 +1,10 @@
-import React, { useState, useEffect, useCallback } from 'react';
+﻿import React, { useState, useEffect, useCallback } from 'react';
+import {
+    LayoutDashboard, Users, BookOpen, Code2, ClipboardCheck,
+    FlaskConical, Video, ClipboardList, LogOut, Plus, TrendingUp,
+    BookMarked, Award, UserCog, GraduationCap, Menu, Pencil, Trash2,
+    Clock, FileText, Star, CheckCircle2, Upload
+} from 'lucide-react';
 import {
     getMyCourses, createCourse, updateCourse, deleteCourse, addModule,
     createProblem, getProblems, createQuiz, getMyQuizzes, updateQuiz, deleteQuiz, getCourseAttendance, markAttendance
@@ -8,16 +14,17 @@ import FacultyViewStudents from './FacultyViewStudents';
 import FacultyLiveClasses from './FacultyLiveClasses';
 import '../styles/lms.css';
 import '../styles/dashboard-premium.css';
+import '../styles/premium-ui.css';
 
 const TABS = [
-    { id: 'home', label: 'Dashboard', icon: '🏠' },
-    { id: 'students', label: 'View Students', icon: '👥' },
-    { id: 'courses', label: 'My Courses', icon: '📚' },
-    { id: 'coding', label: 'Coding Problems', icon: '💻' },
-    { id: 'quiz', label: 'Quizzes', icon: '📝' },
-    { id: 'tests', label: 'Set Tests', icon: '🧪' },
-    { id: 'live', label: 'Live Classes', icon: '📹' },
-    { id: 'attendance', label: 'Attendance', icon: '📋' },
+    { id: 'home', label: 'Dashboard', Icon: LayoutDashboard },
+    { id: 'students', label: 'View Students', Icon: Users },
+    { id: 'courses', label: 'My Courses', Icon: BookOpen },
+    { id: 'coding', label: 'Coding Problems', Icon: Code2 },
+    { id: 'quiz', label: 'Quizzes', Icon: ClipboardCheck },
+    { id: 'tests', label: 'Set Tests', Icon: FlaskConical },
+    { id: 'live', label: 'Live Classes', Icon: Video },
+    { id: 'attendance', label: 'Attendance', Icon: ClipboardList },
 ];
 
 const CATEGORIES = ['Java', 'Python', 'MERN Stack', 'DSA', 'Aptitude', 'Communication Skills', 'Resume Building', 'Other'];
@@ -98,14 +105,18 @@ export default function FacultyDashboard({ user, onLogout }) {
 
             {/* Mobile top bar */}
             <div className="mobile-topbar">
-                <button className="mobile-menu-btn" style={{ position: 'static', display: 'flex' }} onClick={() => setSidebarOpen(o => !o)}>☰</button>
+                <button className="mobile-menu-btn" style={{ position: 'static', display: 'flex' }} onClick={() => setSidebarOpen(o => !o)}>
+                    <Menu size={20} />
+                </button>
                 <span className="mobile-topbar-title">EduLearn</span>
                 <div style={{ width: 36 }} />
             </div>
 
             <aside className={`lms-sidebar ${sidebarOpen ? 'mobile-open' : ''}`}>
                 <div className="sidebar-brand">
-                    <span className="brand-logo">🎓</span>
+                    <span className="brand-logo" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <GraduationCap size={22} color="#fff" />
+                    </span>
                     <div><div className="brand-name">EduLearn</div><div className="brand-sub">Faculty Portal</div></div>
                 </div>
                 <div className="sidebar-user">
@@ -116,43 +127,117 @@ export default function FacultyDashboard({ user, onLogout }) {
                     <div className="nav-section">Faculty Menu</div>
                     {TABS.map(t => (
                         <button key={t.id} className={`nav-btn ${tab === t.id ? 'active' : ''}`} onClick={() => handleNavClick(t.id)}>
-                            <span className="nav-icon">{t.icon}</span>{t.label}
+                            <t.Icon size={18} strokeWidth={2} style={{ flexShrink: 0 }} />
+                            {t.label}
                         </button>
                     ))}
                 </nav>
                 <div className="sidebar-footer">
-                    <button className="logout-btn" onClick={() => { closeSidebar(); onLogout(); }}><span>🚪</span> Logout</button>
+                    <button className="logout-btn" onClick={() => { closeSidebar(); onLogout(); }}>
+                        <LogOut size={16} strokeWidth={2} /> Logout
+                    </button>
                 </div>
             </aside>
 
             <main className="lms-main">
                 {tab === 'home' && (
                     <div className="lms-page">
-                        <div className="page-header"><div className="page-title">Faculty Dashboard 👨‍🏫</div><div className="page-sub">Manage your courses and students</div></div>
-                        <div className="stats-grid">
-                            <div className="stat-card blue"><div className="stat-icon-box blue">📚</div><div><div className="stat-num">{courses.length}</div><div className="stat-lbl">Total Courses</div></div></div>
-                            <div className="stat-card green"><div className="stat-icon-box green">✅</div><div><div className="stat-num">{published}</div><div className="stat-lbl">Published</div></div></div>
-                            <div className="stat-card purple"><div className="stat-icon-box purple">👥</div><div><div className="stat-num">{totalEnrolled}</div><div className="stat-lbl">Total Students</div></div></div>
-                            <div className="stat-card orange"><div className="stat-icon-box orange">💻</div><div><div className="stat-num">{problems.length}</div><div className="stat-lbl">Problems Created</div></div></div>
-                        </div>
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
-                            <div className="card">
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-                                    <div className="card-title" style={{ margin: 0 }}>Recent Courses</div>
-                                    <button className="btn-sm btn-primary" onClick={() => { setTab('courses'); openModal('course', EMPTY_COURSE); }}>+ New Course</button>
-                                </div>
-                                {courses.slice(0, 4).map(c => (
-                                    <div key={c._id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid #F1F5F9' }}>
-                                        <div><div style={{ fontSize: 14, fontWeight: 600 }}>{c.title}</div><div style={{ fontSize: 12, color: '#64748B' }}>{c.category} • {c.enrolledCount || 0} students</div></div>
-                                        <span style={{ fontSize: 11, padding: '3px 8px', borderRadius: 6, background: c.isPublished ? '#DCFCE7' : '#FEF3C7', color: c.isPublished ? '#166534' : '#92400E', fontWeight: 700 }}>{c.isPublished ? 'Live' : 'Draft'}</span>
+                        {/* Hero Banner */}
+                        <div style={{
+                            background: 'linear-gradient(135deg, #7C3AED 0%, #8B5CF6 50%, #6366F1 100%)',
+                            borderRadius: 20, padding: '28px 32px', marginBottom: 24,
+                            display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16,
+                            position: 'relative', overflow: 'hidden', boxShadow: '0 8px 32px rgba(124,58,237,0.35)',
+                        }}>
+                            <div style={{ position: 'absolute', top: -40, right: -40, width: 200, height: 200, borderRadius: '50%', background: 'rgba(255,255,255,0.06)' }} />
+                            <div style={{ position: 'relative', zIndex: 1 }}>
+                                <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.7)', fontWeight: 500, marginBottom: 6 }}>Faculty Portal</div>
+                                <div style={{ fontSize: 24, fontWeight: 800, color: '#fff', letterSpacing: -0.5, marginBottom: 6 }}>Welcome back, {user?.name?.split(' ')[0]}!</div>
+                                <div style={{ fontSize: 13.5, color: 'rgba(255,255,255,0.75)' }}>You have {courses.length} courses and {totalEnrolled} enrolled students.</div>
+                            </div>
+                            <div style={{ display: 'flex', gap: 20, zIndex: 1, flexWrap: 'wrap' }}>
+                                {[
+                                    { Icon: BookOpen, v: courses.length, l: 'Courses' },
+                                    { Icon: Users, v: totalEnrolled, l: 'Students' },
+                                    { Icon: Code2, v: problems.length, l: 'Problems' },
+                                ].map(({ Icon, v, l }) => (
+                                    <div key={l} style={{ textAlign: 'center' }}>
+                                        <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.6)', textTransform: 'uppercase', letterSpacing: 0.8, marginBottom: 2 }}>{l}</div>
+                                        <div style={{ fontSize: 24, fontWeight: 800, color: '#fff', display: 'flex', alignItems: 'center', gap: 6, justifyContent: 'center' }}>
+                                            <Icon size={18} /> {v}
+                                        </div>
                                     </div>
                                 ))}
                             </div>
-                            <div className="card">
-                                <div className="card-title">Quick Actions</div>
+                        </div>
+
+                        {/* Stat Cards */}
+                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 14, marginBottom: 24 }}>
+                            {[
+                                { label: 'Total Courses', value: courses.length, color: '#6366F1', bg: 'linear-gradient(135deg,#EEF2FF,#E0E7FF)', border: 'rgba(99,102,241,0.2)', icon: <BookOpen size={20} /> },
+                                { label: 'Published', value: published, color: '#22C55E', bg: 'linear-gradient(135deg,#F0FDF4,#DCFCE7)', border: 'rgba(34,197,94,0.2)', icon: <Award size={20} /> },
+                                { label: 'Students', value: totalEnrolled, color: '#8B5CF6', bg: 'linear-gradient(135deg,#F5F3FF,#EDE9FE)', border: 'rgba(139,92,246,0.2)', icon: <Users size={20} /> },
+                                { label: 'Problems', value: problems.length, color: '#F59E0B', bg: 'linear-gradient(135deg,#FFFBEB,#FEF3C7)', border: 'rgba(245,158,11,0.2)', icon: <Code2 size={20} /> },
+                            ].map(s => (
+                                <div key={s.label} style={{ background: s.bg, border: `1.5px solid ${s.border}`, borderRadius: 16, padding: '18px 20px', transition: 'all 0.25s ease', cursor: 'default' }}
+                                    onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-5px)'; e.currentTarget.style.boxShadow = `0 12px 28px ${s.border}`; }}
+                                    onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+                                        <div style={{ color: s.color }}>{s.icon}</div>
+                                        <div style={{ width: 6, height: 6, borderRadius: '50%', background: s.color, boxShadow: `0 0 8px ${s.color}` }} />
+                                    </div>
+                                    <div style={{ fontSize: 28, fontWeight: 800, color: s.color, letterSpacing: -1, lineHeight: 1, marginBottom: 4 }}>{s.value}</div>
+                                    <div style={{ fontSize: 12, fontWeight: 600, color: '#64748B' }}>{s.label}</div>
+                                </div>
+                            ))}
+                        </div>
+
+                        {/* Bottom Row */}
+                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+                            {/* Recent Courses */}
+                            <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 18, padding: '22px 24px', boxShadow: 'var(--card-shadow)' }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+                                    <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)' }}>Recent Courses</div>
+                                    <button style={{ fontSize: 12, color: '#6366F1', fontWeight: 600, background: 'rgba(99,102,241,0.08)', border: 'none', borderRadius: 8, padding: '5px 12px', cursor: 'pointer', fontFamily: 'inherit', display: 'flex', alignItems: 'center', gap: 4 }}
+                                        onClick={() => { setTab('courses'); openModal('course', EMPTY_COURSE); }}>
+                                        <Plus size={13} /> New
+                                    </button>
+                                </div>
+                                {courses.length === 0 ? (
+                                    <div style={{ textAlign: 'center', padding: '20px 0', color: 'var(--text-muted)', fontSize: 13 }}>No courses yet</div>
+                                ) : courses.slice(0, 4).map(c => (
+                                    <div key={c._id} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 0', borderBottom: '1px solid var(--border)' }}>
+                                        <div style={{ width: 36, height: 36, borderRadius: 10, background: 'linear-gradient(135deg,#EEF2FF,#E0E7FF)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                                            <BookMarked size={16} color="#6366F1" />
+                                        </div>
+                                        <div style={{ flex: 1, minWidth: 0 }}>
+                                            <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{c.title}</div>
+                                            <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>{c.category} · {c.enrolledCount || 0} students</div>
+                                        </div>
+                                        <span style={{ fontSize: 10, padding: '3px 8px', borderRadius: 6, background: c.isPublished ? 'rgba(34,197,94,0.1)' : 'rgba(245,158,11,0.1)', color: c.isPublished ? '#16A34A' : '#D97706', fontWeight: 700, flexShrink: 0 }}>
+                                            {c.isPublished ? 'Live' : 'Draft'}
+                                        </span>
+                                    </div>
+                                ))}
+                            </div>
+
+                            {/* Quick Actions */}
+                            <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 18, padding: '22px 24px', boxShadow: 'var(--card-shadow)' }}>
+                                <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Quick Actions</div>
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                                    {[['📚 Create New Course', () => { setTab('courses'); openModal('course', EMPTY_COURSE); }], ['💻 Add Coding Problem', () => { setTab('coding'); openModal('problem', EMPTY_PROBLEM); }], ['📝 Create Quiz', () => { setTab('quiz'); openModal('quiz', { title: '', duration: 30, questions: [], isPublished: false }); }]].map(([label, action]) => (
-                                        <button key={label} className="btn-outline" style={{ textAlign: 'left', padding: '12px 16px' }} onClick={action}>{label}</button>
+                                    {[
+                                        { label: 'Create New Course', Icon: BookOpen, color: '#6366F1', bg: 'rgba(99,102,241,0.08)', action: () => { setTab('courses'); openModal('course', EMPTY_COURSE); } },
+                                        { label: 'Add Coding Problem', Icon: Code2, color: '#8B5CF6', bg: 'rgba(139,92,246,0.08)', action: () => { setTab('coding'); openModal('problem', EMPTY_PROBLEM); } },
+                                        { label: 'Create Quiz', Icon: ClipboardCheck, color: '#22C55E', bg: 'rgba(34,197,94,0.08)', action: () => { setTab('quiz'); openModal('quiz', { title: '', duration: 30, questions: [], isPublished: false }); } },
+                                    ].map(({ label, Icon: Ic, color, bg, action }) => (
+                                        <button key={label} onClick={action} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 14px', background: bg, border: `1px solid ${color}22`, borderRadius: 12, cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.2s ease', textAlign: 'left' }}
+                                            onMouseEnter={e => { e.currentTarget.style.transform = 'translateX(4px)'; }}
+                                            onMouseLeave={e => { e.currentTarget.style.transform = 'translateX(0)'; }}>
+                                            <div style={{ width: 32, height: 32, borderRadius: 8, background: `${color}18`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                                                <Ic size={16} color={color} />
+                                            </div>
+                                            <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-primary)' }}>{label}</span>
+                                        </button>
                                     ))}
                                 </div>
                             </div>
@@ -167,7 +252,7 @@ export default function FacultyDashboard({ user, onLogout }) {
                             <button className="btn-primary" onClick={() => openModal('course', EMPTY_COURSE)}>+ Create Course</button>
                         </div>
                         {courses.length === 0 ? (
-                            <div className="empty-state"><div className="empty-icon">📚</div><p>No courses yet. Create your first course!</p></div>
+                            <div className="empty-state"><div className="empty-icon"><BookOpen size={40} color="#CBD5E1" /></div><p>No courses yet. Create your first course!</p></div>
                         ) : (
                             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                                 {courses.map(c => (
@@ -179,8 +264,8 @@ export default function FacultyDashboard({ user, onLogout }) {
                                         <span style={{ fontSize: 11, padding: '4px 10px', borderRadius: 6, background: c.isPublished ? '#DCFCE7' : '#FEF3C7', color: c.isPublished ? '#166534' : '#92400E', fontWeight: 700 }}>{c.isPublished ? 'Published' : 'Draft'}</span>
                                         <div style={{ display: 'flex', gap: 8 }}>
                                             <button className="btn-sm btn-outline" onClick={() => { setSelectedCourse(c); openModal('module', EMPTY_MODULE); }}>+ Module</button>
-                                            <button className="btn-sm btn-outline" onClick={() => openModal('course', { ...c })}>✏️ Edit</button>
-                                            <button className="btn-sm btn-red" onClick={() => handleDeleteCourse(c._id)}>🗑️</button>
+                                            <button className="btn-sm btn-outline" onClick={() => openModal('course', { ...c })} style={{ display: "flex", alignItems: "center", gap: 4 }}><Pencil size={13} /> Edit</button>
+                                            <button className="btn-sm btn-red" onClick={() => handleDeleteCourse(c._id)} style={{ display: "flex", alignItems: "center", gap: 4 }}><Trash2 size={13} /></button>
                                         </div>
                                     </div>
                                 ))}
@@ -196,7 +281,7 @@ export default function FacultyDashboard({ user, onLogout }) {
                             <button className="btn-primary" onClick={() => openModal('problem', EMPTY_PROBLEM)}>+ Add Problem</button>
                         </div>
                         {problems.length === 0 ? (
-                            <div className="empty-state"><div className="empty-icon">💻</div><p>No problems yet.</p></div>
+                            <div className="empty-state"><div className="empty-icon"><Code2 size={40} color="#CBD5E1" /></div><p>No problems yet.</p></div>
                         ) : (
                             <div className="card">
                                 <table className="problems-table">
@@ -225,18 +310,22 @@ export default function FacultyDashboard({ user, onLogout }) {
                             <button className="btn-primary" onClick={() => openModal('quiz', { title: '', duration: 30, questions: [{ question: '', options: ['', '', '', ''], correctAnswer: 0, marks: 1 }], isPublished: false })}>+ Create Quiz</button>
                         </div>
                         {quizzes.length === 0 ? (
-                            <div className="empty-state"><div className="empty-icon">📝</div><p>No quizzes yet. Create your first quiz!</p></div>
+                            <div className="empty-state"><div className="empty-icon"><ClipboardCheck size={40} color="#CBD5E1" /></div><p>No quizzes yet. Create your first quiz!</p></div>
                         ) : (
                             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                                 {quizzes.map(q => (
                                     <div key={q._id} className="card" style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-                                        <div style={{ fontSize: 32, flexShrink: 0 }}>📝</div>
+                                        <div style={{ flexShrink: 0, display: "flex", alignItems: "center" }}><ClipboardCheck size={28} color="#8B5CF6" /></div>
                                         <div style={{ flex: 1 }}>
                                             <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>{q.title}</div>
-                                            <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>⏱ {q.duration} min &nbsp;•&nbsp; ❓ {q.questions?.length || 0} questions &nbsp;•&nbsp; ⭐ {q.totalMarks} marks</div>
+                                            <div style={{ fontSize: 13, color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: 6 }}>
+                                                <Clock size={12} />{q.duration} min &nbsp;&bull;&nbsp;
+                                                <FileText size={12} />{q.questions?.length || 0} questions &nbsp;&bull;&nbsp;
+                                                <Star size={12} />{q.totalMarks} marks
+                                            </div>
                                         </div>
                                         <span style={{ padding: '4px 12px', borderRadius: 6, fontSize: 12, fontWeight: 700, background: q.isPublished ? '#DCFCE7' : '#FEF3C7', color: q.isPublished ? '#166534' : '#92400E' }}>
-                                            {q.isPublished ? '✅ Published' : '📝 Draft'}
+                                            {q.isPublished ? 'Published' : 'Draft'}
                                         </span>
                                         <div style={{ display: 'flex', gap: 8, flexShrink: 0 }}>
                                             <button className="btn-sm btn-outline" onClick={async () => {
@@ -244,12 +333,12 @@ export default function FacultyDashboard({ user, onLogout }) {
                                                 if (res._id) { showToast(res.isPublished ? 'Quiz published! Students can now see it.' : 'Quiz unpublished'); loadData(); }
                                                 else showToast(res.msg || 'Failed', 'error');
                                             }}>
-                                                {q.isPublished ? '📤 Unpublish' : '🚀 Publish'}
+                                                {q.isPublished ? 'Unpublish' : 'Publish'}
                                             </button>
                                             <button className="btn-sm btn-red" onClick={async () => {
                                                 if (!window.confirm('Delete this quiz?')) return;
                                                 await deleteQuiz(q._id); showToast('Quiz deleted'); loadData();
-                                            }}>🗑️</button>
+                                            }}><Trash2 size={13} /></button>
                                         </div>
                                     </div>
                                 ))}
@@ -375,7 +464,7 @@ function AttendanceTab({ courses, showToast }) {
                     </div>
                 </div>
                 {students.length === 0 ? (
-                    <div className="empty-state"><div className="empty-icon">📋</div><p>Select a course to mark attendance.</p></div>
+                    <div className="empty-state"><div className="empty-icon"><ClipboardList size={40} color="#CBD5E1" /></div><p>Select a course to mark attendance.</p></div>
                 ) : (
                     <>
                         <table className="problems-table">
@@ -456,7 +545,7 @@ function QuizModal({ form, setForm, onSave, onClose }) {
                                         </div>
                                     ))}
                                 </div>
-                                <div style={{ fontSize: 12, color: '#64748B' }}>✅ Select the radio button next to the correct answer</div>
+                                <div style={{ fontSize: 12, color: '#64748B', display:'flex', alignItems:'center', gap:4 }}><CheckCircle2 size={12} color='#22C55E' /> Select the radio button next to the correct answer</div>
                             </div>
                         ))}
                     </div>

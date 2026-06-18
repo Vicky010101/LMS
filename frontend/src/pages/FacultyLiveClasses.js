@@ -71,7 +71,7 @@ export default function FacultyLiveClasses({ user }) {
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <span style={{ width: 10, height: 10, borderRadius: "50%", background: "#EF4444", animation: "pulse 1.5s ease-in-out infinite" }} />
           <span style={{ color: "#fff", fontWeight: 700, fontSize: 15 }}>{meeting.title}</span>
-          <span style={{ background: "#FEE2E2", color: "#DC2626", fontSize: 11, fontWeight: 800, padding: "3px 10px", borderRadius: 20 }}>🔴 LIVE</span>
+          <span style={{ background: "#FEE2E2", color: "#DC2626", fontSize: 11, fontWeight: 800, padding: "3px 10px", borderRadius: 20 }}> LIVE</span>
         </div>
         <button onClick={handleEnd} style={{ padding: "8px 20px", background: "#EF4444", color: "#fff", border: "none", borderRadius: 8, fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
           ⏹ End Class

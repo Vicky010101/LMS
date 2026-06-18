@@ -1,5 +1,6 @@
-import React from 'react';
+﻿import React from 'react';
 import Editor from '@monaco-editor/react';
+import { Play, Upload, RotateCcw } from 'lucide-react';
 
 const STARTER_CODE = {
     python: `# Write your solution here
@@ -47,10 +48,10 @@ int main() {
 };
 
 const LANG_LABELS = {
-    python: '🐍 Python 3',
-    javascript: '🟨 JavaScript',
-    java: '☕ Java',
-    cpp: '⚙️ C++',
+    python: 'Python 3',
+    javascript: 'JavaScript',
+    java: 'Java',
+    cpp: 'C++',
 };
 
 const MONACO_LANG = { python: 'python', javascript: 'javascript', java: 'java', cpp: 'cpp' };
@@ -85,13 +86,13 @@ export default function CodeEditor({ code, language, onCodeChange, onLanguageCha
                 {/* Run Button */}
                 <button onClick={onRun} disabled={isRunning}
                     style={{ padding: '6px 18px', background: isRunning ? '#1a5c2e' : '#22C55E', color: '#fff', border: 'none', borderRadius: 6, fontSize: 13, fontWeight: 700, cursor: isRunning ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', gap: 6, fontFamily: 'inherit', transition: 'background 0.2s' }}>
-                    {isRunning ? <><span style={{ animation: 'spin 1s linear infinite', display: 'inline-block' }}>⟳</span> Running...</> : '▶ Run'}
+                    {isRunning ? <><span style={{ animation: 'spin 1s linear infinite', display: 'inline-block' }}>⟳</span> Running...</> : ' Run'}
                 </button>
 
                 {/* Submit Button */}
                 <button onClick={onSubmit} disabled={isSubmitting}
                     style={{ padding: '6px 18px', background: isSubmitting ? '#312e81' : '#4F46E5', color: '#fff', border: 'none', borderRadius: 6, fontSize: 13, fontWeight: 700, cursor: isSubmitting ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', gap: 6, fontFamily: 'inherit', transition: 'background 0.2s' }}>
-                    {isSubmitting ? <><span style={{ animation: 'spin 1s linear infinite', display: 'inline-block' }}>⟳</span> Submitting...</> : '🚀 Submit'}
+                    {isSubmitting ? <><span style={{ animation: 'spin 1s linear infinite', display: 'inline-block' }}>⟳</span> Submitting...</> : ' Submit'}
                 </button>
             </div>
 

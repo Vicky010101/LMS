@@ -1,6 +1,8 @@
-import React, { useState, useEffect, useCallback } from 'react';
+﻿import React, { useState, useEffect, useCallback } from 'react';
 import Editor from '@monaco-editor/react';
 import { useTheme } from '../context/ThemeContext';
+import { Bot } from 'lucide-react';
+import AIAssistant from '../components/AIAssistant';
 import { getProblems, getProblem, runCode, runTests, submitCode, getMySubmissions, getCodingStats, getLastSubmission } from '../api';
 
 // ─── Theme definitions ────────────────────────────────────────────────────────
@@ -64,6 +66,7 @@ export default function CodingPractice({ onBack }) {
     const [activeTestIdx, setActiveTestIdx] = useState(0);
     const [problemTab, setProblemTab] = useState('description');
     const [restoredFrom, setRestoredFrom] = useState(null); // 'submission' | null
+    const [aiOpen, setAiOpen] = useState(false);
 
     const showToast = (msg, type = 'success') => {
         setToast({ msg, type });
@@ -95,7 +98,7 @@ export default function CodingPractice({ onBack }) {
                 setCode(lastSub.code);
                 setLanguage(lastSub.language || 'python');
                 setRestoredFrom(lastSub.status);
-                showToast(`📂 Restored your last ${lastSub.status === 'Accepted' ? '✅ accepted' : 'submitted'} code`, 'info');
+                showToast(` Restored your last ${lastSub.status === 'Accepted' ? ' accepted' : 'submitted'} code`, 'info');
             } else {
                 setCode(prob.starterCode?.[language] || STARTER[language]);
                 setRestoredFrom(null);
@@ -154,9 +157,9 @@ export default function CodingPractice({ onBack }) {
             });
             if (res.status === 'Accepted') {
                 setRestoredFrom('Accepted');
-                showToast(`✅ Accepted! +${res.marks} points`, 'success');
+                showToast(` Accepted! +${res.marks} points`, 'success');
             } else {
-                showToast(`❌ ${res.status}`, 'error');
+                showToast(` ${res.status}`, 'error');
             }
             loadData();
         } catch { showToast('Submission failed', 'error'); }
@@ -200,11 +203,11 @@ export default function CodingPractice({ onBack }) {
                 <span style={{ fontSize: 15, fontWeight: 700, color: T.text }}>{activeProblem?.title}</span>
                 {activeProblem && (() => { const ds = T.tag[activeProblem.difficulty] || {}; return <span style={{ padding: '2px 10px', borderRadius: 4, fontSize: 11, fontWeight: 700, background: ds.bg, color: ds.color, border: `1px solid ${ds.border}` }}>{activeProblem.difficulty}</span>; })()}
                 {isSolved && <span style={{ padding: '2px 10px', borderRadius: 4, fontSize: 11, fontWeight: 700, background: T.tag.Easy.bg, color: T.tag.Easy.color }}>✓ Solved</span>}
-                {restoredFrom && <span style={{ fontSize: 11, color: T.textDim }}>📂 Code restored</span>}
+                {restoredFrom && <span style={{ fontSize: 11, color: T.textDim }}> Code restored</span>}
                 <div style={{ flex: 1 }} />
                 {stats && <div style={{ display: 'flex', gap: 16, fontSize: 12, color: T.textMuted }}>
                     <span style={{ color: '#4ade80' }}>✓ {stats.totalSolved}</span>
-                    <span>⭐ {stats.totalMarks} pts</span>
+                    <span> {stats.totalMarks} pts</span>
                 </div>}
             </div>
 
@@ -213,7 +216,7 @@ export default function CodingPractice({ onBack }) {
                 {/* LEFT: Problem Panel */}
                 <div style={{ width: '42%', minWidth: 300, borderRight: `1px solid ${T.border}`, display: 'flex', flexDirection: 'column', background: T.panel }}>
                     <div style={{ display: 'flex', borderBottom: `1px solid ${T.border}`, background: T.bg }}>
-                        {[['description', '📄 Description'], ['submissions', '📋 Submissions']].map(([id, label]) => (
+                        {[['description', ' Description'], ['submissions', ' Submissions']].map(([id, label]) => (
                             <button key={id} onClick={() => setProblemTab(id)}
                                 style={{ padding: '10px 18px', border: 'none', background: 'none', cursor: 'pointer', fontSize: 13, fontWeight: 600, color: problemTab === id ? '#4f46e5' : T.textMuted, borderBottom: problemTab === id ? '2px solid #4f46e5' : '2px solid transparent', fontFamily: 'inherit' }}>
                                 {label}
@@ -233,7 +236,7 @@ export default function CodingPractice({ onBack }) {
                                             <div style={{ color: '#4ade80', marginBottom: 8, whiteSpace: 'pre' }}>{ex.input}</div>
                                             <div style={{ color: T.textMuted, marginBottom: 4 }}>Output:</div>
                                             <div style={{ color: '#60a5fa', whiteSpace: 'pre' }}>{ex.output}</div>
-                                            {ex.explanation && <div style={{ color: T.textDim, marginTop: 8, fontStyle: 'italic', fontFamily: 'inherit' }}>💡 {ex.explanation}</div>}
+                                            {ex.explanation && <div style={{ color: T.textDim, marginTop: 8, fontStyle: 'italic', fontFamily: 'inherit' }}> {ex.explanation}</div>}
                                         </div>
                                     </div>
                                 ))}
@@ -259,7 +262,7 @@ export default function CodingPractice({ onBack }) {
                                     : problemSubs.map((s, i) => (
                                         <div key={i} style={{ background: T.inputBg, border: `1px solid ${s.status === 'Accepted' ? '#166534' : '#7f1d1d'}`, borderRadius: 8, padding: '12px 14px', marginBottom: 10 }}>
                                             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                                                <span style={{ fontWeight: 700, color: s.status === 'Accepted' ? '#4ade80' : '#f87171', fontSize: 13 }}>{s.status === 'Accepted' ? '✅' : '❌'} {s.status}</span>
+                                                <span style={{ fontWeight: 700, color: s.status === 'Accepted' ? '#4ade80' : '#f87171', fontSize: 13 }}>{s.status === 'Accepted' ? '' : ''} {s.status}</span>
                                                 <span style={{ fontSize: 11, color: T.textDim }}>{new Date(s.createdAt).toLocaleString()}</span>
                                             </div>
                                             <div style={{ fontSize: 12, color: T.textMuted }}>{s.language} • {s.passedTestCases}/{s.totalTestCases} passed{s.marks > 0 ? ` • +${s.marks} pts` : ''}</div>
@@ -271,7 +274,7 @@ export default function CodingPractice({ onBack }) {
                 </div>
 
                 {/* RIGHT: Editor + Console */}
-                <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+                <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', minWidth: 0 }}>
                     {/* Editor Toolbar */}
                     <div style={{ background: T.toolbar, borderBottom: `1px solid ${T.border}`, padding: '6px 14px', display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0, flexWrap: 'wrap' }}>
                         <span style={{ fontSize: 12, color: T.textMuted }}>{'</>'}</span>
@@ -284,11 +287,24 @@ export default function CodingPractice({ onBack }) {
                         </select>
                         <div style={{ flex: 1 }} />
 
+                        {/* AI Mentor Button */}
+                        <button onClick={() => setAiOpen(o => !o)}
+                            title="AI Coding Mentor"
+                            style={{
+                                padding: '5px 12px', background: aiOpen ? 'linear-gradient(135deg,#4f46e5,#7c3aed)' : T.btnBg,
+                                color: aiOpen ? '#fff' : T.text, border: `1px solid ${aiOpen ? '#4f46e5' : T.inputBorder}`,
+                                borderRadius: 6, fontSize: 13, cursor: 'pointer', fontFamily: 'inherit',
+                                display: 'flex', alignItems: 'center', gap: 5, transition: 'all 0.2s',
+                            }}>
+                            <Bot size={15} />
+                            AI Mentor
+                        </button>
+
                         {/* Theme Toggle */}
                         <button onClick={toggleTheme}
                             title={`Switch to ${isDark ? 'Light' : 'Dark'} Mode`}
                             style={{ padding: '5px 12px', background: T.btnBg, color: T.text, border: `1px solid ${T.inputBorder}`, borderRadius: 6, fontSize: 13, cursor: 'pointer', fontFamily: 'inherit', display: 'flex', alignItems: 'center', gap: 5, transition: 'all 0.2s' }}>
-                            {isDark ? '☀️ Light' : '🌙 Dark'}
+                            {isDark ? 'Light' : 'Dark'}
                         </button>
 
                         {/* Reset */}
@@ -299,7 +315,7 @@ export default function CodingPractice({ onBack }) {
 
                         <button onClick={handleRun} disabled={isRunning}
                             style={{ padding: '6px 20px', background: isRunning ? '#166534' : '#22c55e', color: '#fff', border: 'none', borderRadius: 6, fontSize: 13, fontWeight: 700, cursor: isRunning ? 'not-allowed' : 'pointer', fontFamily: 'inherit' }}>
-                            {isRunning ? '⟳ Running...' : '▶ Run'}
+                            {isRunning ? '⟳ Running...' : ' Run'}
                         </button>
                         <button onClick={handleSubmit} disabled={isSubmitting}
                             style={{ padding: '6px 20px', background: isSubmitting ? '#92400e' : '#f97316', color: '#fff', border: 'none', borderRadius: 6, fontSize: 13, fontWeight: 700, cursor: isSubmitting ? 'not-allowed' : 'pointer', fontFamily: 'inherit' }}>
@@ -317,7 +333,7 @@ export default function CodingPractice({ onBack }) {
                     {/* Console Panel */}
                     <div style={{ height: 260, borderTop: `1px solid ${T.border}`, background: T.consoleBg, display: 'flex', flexDirection: 'column', flexShrink: 0 }}>
                         <div style={{ display: 'flex', alignItems: 'center', borderBottom: `1px solid ${T.border}`, background: T.consoleBar, padding: '0 4px' }}>
-                            {[['cases', '✓ Sample Cases'], ['custom', '⚙ Custom Cases'], ['results', '▶ Test Results']].map(([id, label]) => (
+                            {[['cases', '✓ Sample Cases'], ['custom', ' Custom Cases'], ['results', ' Test Results']].map(([id, label]) => (
                                 <button key={id} onClick={() => setConsoleTab(id)}
                                     style={{ padding: '8px 14px', border: 'none', background: 'none', cursor: 'pointer', fontSize: 12, fontWeight: 600, color: consoleTab === id ? '#4f46e5' : T.textDim, borderBottom: consoleTab === id ? '2px solid #4f46e5' : '2px solid transparent', fontFamily: 'inherit' }}>
                                     {label}
@@ -338,7 +354,7 @@ export default function CodingPractice({ onBack }) {
                                         style={{ background: T.inputBg, border: `1px solid ${T.inputBorder}`, borderRadius: 6, color: T.text, padding: '8px 12px', fontSize: 13, fontFamily: 'monospace', resize: 'none', height: 80, outline: 'none' }} />
                                     <button onClick={handleRunCustom} disabled={isRunning}
                                         style={{ alignSelf: 'flex-start', padding: '6px 16px', background: '#22c55e', color: '#fff', border: 'none', borderRadius: 6, fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>
-                                        ▶ Run Custom
+                                        Run Custom
                                     </button>
                                     {customOutput && (
                                         <div>
@@ -355,6 +371,17 @@ export default function CodingPractice({ onBack }) {
                         </div>
                     </div>
                 </div>
+
+                {/* AI Assistant Panel */}
+                <AIAssistant
+                    problem={activeProblem}
+                    code={code}
+                    language={language}
+                    testResults={testResults}
+                    isDark={isDark}
+                    isOpen={aiOpen}
+                    onClose={() => setAiOpen(false)}
+                />
             </div>
         </div>
     );
@@ -407,7 +434,7 @@ function TestResultsTab({ testResults, isRunning, isSubmitting, activeTestIdx, s
         return (
             <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
-                    <span style={{ fontSize: 22 }}>{accepted ? '✅' : '❌'}</span>
+                    <span style={{ fontSize: 22 }}>{accepted ? '' : ''}</span>
                     <div>
                         <div style={{ fontSize: 16, fontWeight: 800, color: accepted ? '#4ade80' : '#f87171' }}>{testResults.submitStatus}</div>
                         <div style={{ fontSize: 13, color: T.textMuted }}>{testResults.passed}/{testResults.total} test cases passed{testResults.marks > 0 ? ` • +${testResults.marks} points` : ''}</div>
@@ -458,7 +485,7 @@ function TestResultsTab({ testResults, isRunning, isSubmitting, activeTestIdx, s
                         <div style={{ background: T.inputBg, border: `1px solid ${label.includes('Your') ? (active.passed ? '#166534' : '#7f1d1d') : T.inputBorder}`, borderRadius: 6, padding: '6px 10px', fontFamily: 'monospace', fontSize: 13, color, whiteSpace: 'pre' }}>{val}</div>
                     </div>
                 ))}
-                {active.executionTime && <div style={{ fontSize: 11, color: T.textDim }}>⏱ {active.executionTime}</div>}
+                {active.executionTime && <div style={{ fontSize: 11, color: T.textDim }}> {active.executionTime}</div>}
             </div>
         </div>
     );
@@ -475,11 +502,11 @@ function ProblemList({ problems, stats, solvedIds, diffFilter, setDiffFilter, on
             )}
             <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 24 }}>
                 <button onClick={onBack} style={{ background: 'none', border: 'none', color: T.textMuted, cursor: 'pointer', fontSize: 13, fontFamily: 'inherit' }}>← Back</button>
-                <h1 style={{ fontSize: 22, fontWeight: 800, color: T.text, margin: 0 }}>💻 Coding Practice</h1>
+                <h1 style={{ fontSize: 22, fontWeight: 800, color: T.text, margin: 0 }}> Coding Practice</h1>
             </div>
             {stats && (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 14, marginBottom: 24 }}>
-                    {[['✅ Solved', stats.totalSolved, '#4ade80'], ['🎯 Attempted', stats.totalAttempted, '#60a5fa'], ['📤 Submissions', stats.totalSubmissions, '#a78bfa'], ['⭐ Points', stats.totalMarks, '#fbbf24']].map(([label, val, color]) => (
+                    {[[' Solved', stats.totalSolved, '#4ade80'], [' Attempted', stats.totalAttempted, '#60a5fa'], [' Submissions', stats.totalSubmissions, '#a78bfa'], [' Points', stats.totalMarks, '#fbbf24']].map(([label, val, color]) => (
                         <div key={label} style={{ background: T.panel, borderRadius: 12, padding: '16px 20px', borderLeft: `3px solid ${color}`, boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}>
                             <div style={{ fontSize: 26, fontWeight: 800, color }}>{val || 0}</div>
                             <div style={{ fontSize: 12, color: T.textMuted, marginTop: 2 }}>{label}</div>
@@ -522,7 +549,7 @@ function ProblemList({ problems, stats, solvedIds, diffFilter, setDiffFilter, on
                                         <td style={{ padding: '13px 14px', fontWeight: 600, color: T.text, fontSize: 14 }}>{p.title}</td>
                                         <td style={{ padding: '13px 14px' }}><span style={{ padding: '3px 10px', borderRadius: 5, fontSize: 11, fontWeight: 700, background: ds.bg, color: ds.color, border: `1px solid ${ds.border}` }}>{p.difficulty}</span></td>
                                         <td style={{ padding: '13px 14px', color: T.textMuted, fontSize: 13 }}>{p.category || '—'}</td>
-                                        <td style={{ padding: '13px 14px', color: '#fbbf24', fontWeight: 700, fontSize: 13 }}>⭐ {p.marks}</td>
+                                        <td style={{ padding: '13px 14px', color: '#fbbf24', fontWeight: 700, fontSize: 13 }}> {p.marks}</td>
                                         <td style={{ padding: '13px 14px' }}>{solved ? <span style={{ color: '#4ade80', fontWeight: 700, fontSize: 13 }}>✓ Solved</span> : <span style={{ color: T.textDim }}>—</span>}</td>
                                     </tr>
                                 );

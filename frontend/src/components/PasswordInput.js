@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import '../styles/auth.css';
 
 export default function PasswordInput({
@@ -41,7 +41,7 @@ export default function PasswordInput({
     return (
         <div className="input-group">
             <div className={`input-wrapper ${isFocused ? 'focused' : ''} ${error ? 'error' : ''}`}>
-                <span className="input-icon">🔒</span>
+                <span className="input-icon"></span>
                 <input
                     type={showPassword ? 'text' : 'password'}
                     value={value}
@@ -62,7 +62,7 @@ export default function PasswordInput({
                     onClick={() => setShowPassword(!showPassword)}
                     tabIndex="-1"
                 >
-                    {showPassword ? '👁️' : '👁️‍🗨️'}
+                    {showPassword ? '️' : '️‍️'}
                 </button>
             </div>
 
